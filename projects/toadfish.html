@@ -46,11 +46,39 @@
       <figcaption>Two HydroMoth recorders in Mosquito Lagoon, Florida (Canaveral National Seashore) collected 2,400 five-minute clips in 2022.</figcaption>
     </figure>
 
-    <h2>Listen</h2>
-    <p>Here are the first 30 seconds from each site. Try counting the boatwhistle calls yourself. That's the job the detector is trying to automate.</p>
-    <div class="audio-row">
-      <div>Eldora<audio controls preload="none" src="../assets/audio/eldora-30s.mp3"></audio></div>
-      <div>Visitor Center<audio controls preload="none" src="../assets/audio/visitor-center-30s.mp3"></audio></div>
+    <h2>Listen and watch</h2>
+    <div class="widget">
+      <h3>Live spectrogram</h3>
+      <p class="hint">Press play and follow the line. A spectrogram shows sound over time: low pitches at the bottom,
+        high at the top, brighter means louder. Boatwhistle calls sit in the dashed band. The tall bright stripes are
+        short clicks and snaps from other animals and noise, which is exactly what makes automated detection hard.
+        Click anywhere on a spectrogram to jump to that moment.</p>
+      <div class="spec" data-dur="30">
+        <div class="label">Eldora</div>
+        <div class="yaxis" aria-hidden="true"><span style="top:0%">800 Hz</span><span style="top:25%">600</span><span style="top:50%">400</span><span style="top:75%">200</span><span style="top:100%">0</span></div>
+        <div class="plot" role="button" tabindex="0" aria-label="Spectrogram of the Eldora clip. Click to jump to a moment.">
+          <img src="../assets/img/spec-eldora.png" alt="Spectrogram of 30 seconds of underwater audio from Eldora, 0 to 800 Hz">
+          <div class="band" style="top:68.75%;height:18.75%"><em>boatwhistle range (100–250 Hz)</em></div>
+          <div class="head"></div>
+        </div>
+        <div class="xaxis" aria-hidden="true"><span>0 s</span><span>10 s</span><span>20 s</span><span>30 s</span></div>
+        <div class="ctrl"><button type="button" class="play">▶ Play</button><span class="t">0.0 s / 30 s</span></div>
+        <audio preload="none" src="../assets/audio/eldora-30s.mp3"></audio>
+      </div>
+      <div class="spec" data-dur="30">
+        <div class="label">Visitor Center</div>
+        <div class="yaxis" aria-hidden="true"><span style="top:0%">800 Hz</span><span style="top:25%">600</span><span style="top:50%">400</span><span style="top:75%">200</span><span style="top:100%">0</span></div>
+        <div class="plot" role="button" tabindex="0" aria-label="Spectrogram of the Visitor Center clip. Click to jump to a moment.">
+          <img src="../assets/img/spec-visitor-center.png" alt="Spectrogram of 30 seconds of underwater audio from Visitor Center, 0 to 800 Hz">
+          <div class="band" style="top:68.75%;height:18.75%"><em>boatwhistle range (100–250 Hz)</em></div>
+          <div class="head"></div>
+        </div>
+        <div class="xaxis" aria-hidden="true"><span>0 s</span><span>10 s</span><span>20 s</span><span>30 s</span></div>
+        <div class="ctrl"><button type="button" class="play">▶ Play</button><span class="t">0.0 s / 30 s</span></div>
+        <audio preload="none" src="../assets/audio/visitor-center-30s.mp3"></audio>
+      </div>
+      <p class="disclaimer">First 30 seconds of one recording from each site (2022), shown from 0 to 800 Hz. Try counting
+        the calls yourself; that's the job the detector is trying to automate.</p>
     </div>
 
     <h2>What I built</h2>
@@ -98,5 +126,32 @@
 </main>
 
 <footer>© Copyright 2026 Naya Adla.</footer>
+<script>
+{
+  const specs = Array.from(document.querySelectorAll('.spec'));
+  function fmt(t){ return t.toFixed(1) + ' s / 30 s'; }
+  specs.forEach(function (sp) {
+    const audio = sp.querySelector('audio'), head = sp.querySelector('.head'), plot = sp.querySelector('.plot');
+    const btn = sp.querySelector('.play'), tl = sp.querySelector('.t'), dur = 30;
+    let raf = null;
+    function draw(){ const t = Math.min(audio.currentTime || 0, dur); head.style.left = (t / dur * 100) + '%'; tl.textContent = fmt(t); if (!audio.paused) raf = requestAnimationFrame(draw); }
+    function stopOthers(){ specs.forEach(function (o) { if (o !== sp) { const a = o.querySelector('audio'); if (!a.paused) a.pause(); } }); }
+    btn.addEventListener('click', function () {
+      if (audio.paused) { stopOthers(); audio.play().catch(function(){}); } else { audio.pause(); }
+    });
+    audio.addEventListener('play', function () { btn.textContent = '❚❚ Pause'; cancelAnimationFrame(raf); draw(); });
+    audio.addEventListener('pause', function () { btn.textContent = '▶ Play'; cancelAnimationFrame(raf); draw(); });
+    audio.addEventListener('ended', function () { btn.textContent = '▶ Play'; });
+    function seek(x){ const r = plot.getBoundingClientRect(); const f = Math.max(0, Math.min(1, (x - r.left) / r.width));
+      const go = function(){ audio.currentTime = f * dur; draw(); };
+      if (audio.readyState < 1) { audio.preload = 'auto'; audio.addEventListener('loadedmetadata', go, { once: true }); audio.load(); } else go(); }
+    plot.addEventListener('click', function (e) { seek(e.clientX); });
+    plot.addEventListener('keydown', function (e) {
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); btn.click(); }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); audio.currentTime = Math.max(0, Math.min(dur, (audio.currentTime||0) + (e.key === 'ArrowRight' ? 2 : -2))); draw(); }
+    });
+  });
+}
+</script>
 </body>
 </html>

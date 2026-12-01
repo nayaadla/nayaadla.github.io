@@ -56,6 +56,41 @@
       <figcaption>Call rate by weekday and hour, one of the inputs that drives the simulation.</figcaption>
     </figure>
 
+    <h2>Try it yourself</h2>
+    <div class="widget sim" id="sim">
+      <h3>Shift coverage simulator</h3>
+      <p class="hint">Pick a day, a schedule and how many officers work each shift. The bars show how many officers the
+        calls need each hour; the line shows how many are actually free. Red hours are coverage gaps. Watch what happens
+        at shift changes.</p>
+      <div class="controls">
+        <div><label for="sim-day">Day</label>
+          <select id="sim-day"><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4" selected>Friday</option><option value="5">Saturday</option><option value="6">Sunday</option></select></div>
+        <div><label for="sim-sched">Schedule</label>
+          <select id="sim-sched">
+            <option value="b" selected>Three 8-hour shifts (7–3, 3–11, 11–7)</option>
+            <option value="a">Two 12-hour shifts (6–6)</option>
+            <option value="c">Three overlapping 10-hour shifts (6–4, 2–12, 10–8)</option>
+          </select></div>
+        <div><label for="sim-off">Officers per shift: <span id="sim-off-v"></span></label>
+          <input id="sim-off" type="range" min="1" max="8" step="1" value="2"></div>
+        <div><label for="sim-min">Minutes each call takes (travel + on scene): <span id="sim-min-v"></span></label>
+          <input id="sim-min" type="range" min="20" max="90" step="5" value="45"></div>
+        <div><label for="sim-hand">Handover at each shift change (minutes): <span id="sim-hand-v"></span></label>
+          <input id="sim-hand" type="range" min="0" max="60" step="5" value="30"></div>
+      </div>
+      <div class="chart"><svg id="sim-svg" role="img" aria-label="Chart of officers needed and officers available by hour"></svg></div>
+      <div class="key"><span><i style="background:#d9c3d8"></i>officers needed</span><span><i style="background:#c0392b"></i>coverage gap</span><span><i style="background:#b509ac;height:3px"></i>officers available</span></div>
+      <div class="stats" aria-live="polite">
+        <div id="sim-gaps"><b>0</b>hours with a gap</div>
+        <div id="sim-worst"><b>–</b>worst hour</div>
+        <div id="sim-cost"><b>0</b>officer-hours per day</div>
+      </div>
+      <p class="disclaimer">A simplified teaching version, not our full agent-based model. Call rates are the real averages
+        we measured for each weekday and hour from DeLand's call logs. Minutes per call and handover time are adjustable
+        assumptions: during the first and last part of each shift, officers are briefing or finishing reports, so they
+        count as only partly available.</p>
+    </div>
+
     <h2>What we found</h2>
     <div class="result">
       The simulation showed coverage gaps around shift changes, such as on Friday nights and during events. It
@@ -69,5 +104,67 @@
 </main>
 
 <footer>© Copyright 2026 Naya Adla.</footer>
+<script>
+{
+  const L = [
+    [.017,.014,.012,.009,.010,.009,.013,.024,.034,.036,.038,.040,.042,.042,.041,.046,.044,.040,.037,.036,.031,.027,.025,.019],
+    [.016,.013,.012,.009,.008,.009,.012,.020,.032,.033,.036,.039,.039,.040,.042,.043,.041,.040,.037,.035,.031,.030,.026,.021],
+    [.017,.014,.012,.010,.009,.009,.012,.023,.033,.034,.037,.039,.042,.041,.044,.044,.043,.041,.038,.034,.032,.030,.024,.020],
+    [.017,.014,.012,.010,.009,.010,.012,.023,.032,.034,.035,.037,.040,.041,.041,.041,.043,.041,.037,.036,.031,.028,.025,.022],
+    [.018,.014,.012,.011,.010,.010,.013,.021,.031,.036,.039,.039,.042,.043,.043,.044,.044,.042,.040,.037,.037,.036,.032,.031],
+    [.025,.020,.018,.014,.011,.009,.010,.014,.022,.026,.030,.033,.034,.035,.034,.036,.032,.035,.034,.035,.034,.035,.032,.030],
+    [.026,.023,.018,.013,.011,.008,.010,.013,.017,.022,.028,.028,.030,.031,.031,.034,.029,.031,.031,.032,.031,.028,.025,.022]
+  ];
+  const SCHED = { a: [[6, 12], [18, 12]], b: [[7, 8], [15, 8], [23, 8]], c: [[6, 10], [14, 10], [22, 10]] };
+  const $ = function (id) { return document.getElementById(id); };
+  const svg = $('sim-svg');
+  function hourLabel(h) { const s = h % 12 === 0 ? 12 : h % 12; return s + (h < 12 ? 'a' : 'p'); }
+  function compute() {
+    const day = +$('sim-day').value, off = +$('sim-off').value, mins = +$('sim-min').value, hand = +$('sim-hand').value;
+    const shifts = SCHED[$('sim-sched').value];
+    const need = L[day].map(function (l) { return l * 60 * mins / 60; });
+    const avail = new Array(24).fill(0);
+    shifts.forEach(function (sh) {
+      for (let k = 0; k < sh[1]; k++) {
+        const h = (sh[0] + k) % 24;
+        let a = 1;
+        if (k === 0) a -= hand / 120;           // half the handover: briefing at the start of the shift
+        if (k === sh[1] - 1) a -= hand / 120;   // other half: finishing reports at the end
+        avail[h] += off * Math.max(0, a);
+      }
+    });
+    const cost = shifts.reduce(function (s, sh) { return s + sh[1] * off; }, 0);
+    return { need: need, avail: avail, cost: cost, off: off, mins: mins, hand: hand };
+  }
+  function draw() {
+    const r = compute();
+    $('sim-off-v').textContent = r.off; $('sim-min-v').textContent = r.mins; $('sim-hand-v').textContent = r.hand;
+    const W = svg.clientWidth || 600, H = svg.clientHeight || 240, pl = 30, pr = 8, pt = 10, pb = 24;
+    const top = Math.max(2, Math.ceil(Math.max.apply(null, r.need.concat(r.avail)) + 0.5));
+    const x = function (h) { return pl + (W - pl - pr) * h / 24; }, y = function (v) { return pt + (H - pt - pb) * (1 - v / top); };
+    const bw = (W - pl - pr) / 24 * 0.72;
+    let out = '';
+    for (let g = 0; g <= top; g++) out += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="#eee"/><text x="' + (pl - 6) + '" y="' + (y(g) + 4) + '" text-anchor="end" font-size="11" fill="#888">' + g + '</text>';
+    let gaps = 0, worst = -1, worstShort = 0;
+    for (let h = 0; h < 24; h++) {
+      const gap = r.need[h] > r.avail[h] + 1e-9;
+      if (gap) { gaps++; const s = r.need[h] - r.avail[h]; if (s > worstShort) { worstShort = s; worst = h; } }
+      out += '<rect x="' + (x(h) + ((W - pl - pr) / 24 - bw) / 2) + '" y="' + y(r.need[h]) + '" width="' + bw + '" height="' + (y(0) - y(r.need[h])) + '" rx="2" fill="' + (gap ? '#c0392b' : '#d9c3d8') + '"><title>' + hourLabel(h) + ': needs ' + r.need[h].toFixed(1) + ', free ' + r.avail[h].toFixed(1) + '</title></rect>';
+      if (W > 520 || h % 3 === 0) out += '<text x="' + (x(h) + (W - pl - pr) / 48) + '" y="' + (H - 7) + '" text-anchor="middle" font-size="10.5" fill="#888">' + hourLabel(h) + '</text>';
+    }
+    let path = '';
+    for (let h = 0; h < 24; h++) path += (h ? 'L' : 'M') + x(h) + ' ' + y(r.avail[h]) + 'L' + x(h + 1) + ' ' + y(r.avail[h]);
+    out += '<path d="' + path + '" fill="none" stroke="#b509ac" stroke-width="2.5"/>';
+    svg.innerHTML = out;
+    $('sim-gaps').innerHTML = '<b>' + gaps + '</b>hours with a gap';
+    $('sim-gaps').className = gaps ? 'bad' : '';
+    $('sim-worst').innerHTML = '<b>' + (worst < 0 ? 'none' : hourLabel(worst) + ' (short ' + worstShort.toFixed(1) + ')') + '</b>worst hour';
+    $('sim-cost').innerHTML = '<b>' + r.cost + '</b>officer-hours per day';
+  }
+  ['sim-day', 'sim-sched', 'sim-off', 'sim-min', 'sim-hand'].forEach(function (id) { $(id).addEventListener('input', draw); });
+  const ro = new ResizeObserver(draw); ro.observe(svg);
+  draw();
+}
+</script>
 </body>
 </html>
