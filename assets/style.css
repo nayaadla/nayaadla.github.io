@@ -256,3 +256,11 @@ footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 20px 0 36
 .bars .bh:first-child { margin-top: 0; }
 .bars .row.faded { opacity: .4; }
 #hs-widget .panel { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 6px; }
+.mapnote { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.mapnote b { color: var(--text); }
+.panel .headline { font-size: 14.5px; color: var(--muted); margin: 2px 0 14px; }
+.panel .headline .big { font-size: 28px; font-weight: 600; margin-right: 4px; vertical-align: -3px; }
+.bars .bh span { font-size: 12px; color: #9a9a9a; }
+.bars .row { grid-template-columns: 150px minmax(0,1fr) 88px; }
+.bars .num em { font-style: normal; color: var(--muted); font-size: 12.5px; margin-left: 3px; }
+#hs-map .bub text { font-size: 10.5px; }
