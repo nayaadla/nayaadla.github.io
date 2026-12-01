@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>projects | Naya Adla</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html"><b>Naya</b> Adla</a>
+    <ul>
+      <li><a href="index.html">about</a></li>
+      <li><a class="active" href="projects.html">projects</a></li>
+      <!-- Add when CV is ready: <li><a href="assets/Naya_Adla_CV.pdf">cv</a></li> -->
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="page-title">
+    <h1>projects</h1>
+    <p>things I've built, from research pipelines to interactive apps.</p>
+    <div class="cats">
+      <a href="#research">research</a>
+      <a href="#machine-learning">machine learning</a>
+    </div>
+  </div>
+
+  <h2 class="cat-heading" id="research">research</h2>
+  <div class="grid">
+
+    <div class="card" tabindex="0">
+      <div class="thumb"><img src="assets/img/toadfish-map.jpg" alt="Map of Mosquito Lagoon recording sites"></div>
+      <div class="body">
+        <h3>Listening for Toadfish</h3>
+        <p>When can we trust automated detection of fish calls in noisy water?</p>
+        <div class="links-line"><a href="projects/toadfish.html">project page</a><a href="https://github.com/nayaadla/website">code + app</a></div>
+      </div>
+      <template>
+        <img src="assets/img/toadfish-snr.jpg" alt="Detection error versus signal-to-noise ratio">
+        <div class="m-body">
+          <h3>Listening for Toadfish: When Can We Trust Automated Call Detection?</h3>
+          <p>Scientists count oyster toadfish mating calls to study their behavior, but automated detectors are easily
+            thrown off by noise. Using recordings from two sites in Mosquito Lagoon, Florida, I built a Python pipeline
+            that tests five detector settings against hand counts, measures each recording's sound quality (SNR, energy,
+            entropy, ACI), and generates all the statistics and figures. I also built an interactive Streamlit app where
+            visitors explore the results and try counting calls themselves.</p>
+          <p><b>Result:</b> Recording quality predicts detector error. Signal-to-noise ratio mattered most, and energy
+            was the clearest single indicator. This work won the Maris Award and will be presented at the Acoustical
+            Society of America meeting in December 2026.</p>
+          <div class="btn-row"><a class="btn" href="projects/toadfish.html">project page</a><a class="btn" href="https://github.com/nayaadla/website">code + app</a></div>
+        </div>
+      </template>
+    </div>
+
+    <div class="card" tabindex="0">
+      <div class="thumb"><img src="assets/img/hate-speech-heatmap.jpg" alt="Heatmap of offensive tweets by region"></div>
+      <div class="body">
+        <h3>Mapping Hate Speech Across the Arab World</h3>
+        <p>How online hate speech changes from region to region.</p>
+        <div class="links-line"><a href="projects/hate-speech.html">project page</a></div>
+      </div>
+      <template>
+        <img src="assets/img/hate-speech-types.jpg" alt="Hate speech types by region">
+        <div class="m-body">
+          <h3>Mapping Hate Speech Across the Arab World</h3>
+          <p>Most hate speech research treats Arabic as one block. Using the arHateDetector dataset (2019–2023), I built
+            Arabic place-name keyword lists to sort tweets into seven sub-regions, labeled them by severity and type
+            (political, religious, social), and fit a Bayesian negative binomial model with MCMC to predict offensive
+            tweet counts by region.</p>
+          <p><b>Result:</b> Political hate speech peaked in North Africa, while religious hate speech was highest in the
+            Gulf. Honorable Mention, Stetson Showcase.</p>
+          <div class="btn-row"><a class="btn" href="projects/hate-speech.html">project page</a></div>
+        </div>
+      </template>
+    </div>
+
+    <div class="card" tabindex="0">
+      <div class="thumb"><img src="assets/img/police-call-rate.jpg" alt="Police call rate heatmap"></div>
+      <div class="body">
+        <h3>Simulating Police Staffing</h3>
+        <p>An agent-based model of a city police department, built from 140,000 real calls.</p>
+        <div class="links-line"><a href="projects/police-staffing.html">project page</a></div>
+      </div>
+      <template>
+        <img src="assets/img/police-call-rate.jpg" alt="Police call rate by weekday and hour">
+        <div class="m-body">
+          <h3>Simulating Police Staffing for a Growing City</h3>
+          <p>The DeLand Police Department set officer numbers using a general FBI figure. In a five-person team, we
+            turned about 140,000 call logs into an agent-based simulation, with call volume by hour, call location
+            probabilities and priority levels, to test officer counts, shift schedules and patrol zones as the city grows.</p>
+          <p><b>Result:</b> The model showed coverage gaps around shift changes and pointed to an overlapping
+            three-shift schedule.</p>
+          <div class="btn-row"><a class="btn" href="projects/police-staffing.html">project page</a></div>
+        </div>
+      </template>
+    </div>
+  </div>
+
+  <h2 class="cat-heading" id="machine-learning">machine learning</h2>
+  <div class="grid">
+    <div class="card" tabindex="0">
+      <div class="thumb"><div class="code-thumb">CNN · ResNet50<br>SVM · logistic regression<br>k-means · DBSCAN · PCA<br>label propagation</div></div>
+      <div class="body">
+        <h3>ML Models from Scratch</h3>
+        <p>Supervised, unsupervised and semi-supervised models, implemented and documented.</p>
+        <div class="links-line"><a href="https://github.com/nayaadla/MLModels">github</a></div>
+      </div>
+      <template>
+        <div class="m-body" style="padding-top:44px">
+          <h3>Machine Learning Models from Scratch</h3>
+          <p>A documented collection of models I implemented in Python: a convolutional neural network, ResNet50
+            transfer learning, linear and logistic regression and SVMs (supervised); k-means, DBSCAN and PCA
+            (unsupervised); and label propagation and self-training (semi-supervised). Each file explains how the model
+            works alongside the code.</p>
+          <div class="btn-row"><a class="btn" href="https://github.com/nayaadla/MLModels">github</a></div>
+        </div>
+      </template>
+    </div>
+  </div>
+</main>
+
+<div class="modal-bg" id="modal-bg">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="close" aria-label="Close">×</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<footer>© Copyright 2026 Naya Adla.</footer>
+
+<script>
+  const bg = document.getElementById('modal-bg');
+  const content = document.getElementById('modal-content');
+  function openCard(card) {
+    content.innerHTML = '';
+    content.appendChild(card.querySelector('template').content.cloneNode(true));
+    bg.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() { bg.classList.remove('open'); document.body.style.overflow = ''; }
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', e => { if (!e.target.closest('a')) openCard(card); });
+    card.addEventListener('keydown', e => { if (e.key === 'Enter') openCard(card); });
+  });
+  bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('.close')) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
