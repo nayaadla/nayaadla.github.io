@@ -269,3 +269,25 @@ footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 20px 0 36
 .chips .rname { font-size: 12.5px; font-weight: 600; width: 92px; text-transform: none; }
 @media (max-width: 600px) { .chips .rname { width: 100%; } }
 #hs-map .bubs, #hs-widget .mapnote { display: none; }
+/* number tiles */
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 8px 0 18px; }
+.tiles div { background: var(--bg-soft); border-radius: 6px; padding: 14px 14px 12px; }
+.tiles b { display: block; font-size: 28px; font-weight: 600; color: var(--accent); line-height: 1.1; }
+.tiles span { font-size: 13.5px; color: var(--muted); }
+@media (max-width: 700px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* US map */
+.usmap svg { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 6px; background: #f7f9fa; }
+#us-map .st { fill: #e9e9e9; stroke: #fff; stroke-width: .8; }
+#us-map .dot { fill: #b509ac; fill-opacity: .8; stroke: #fff; stroke-width: 1.2; cursor: pointer; }
+#us-map .dot:hover { fill-opacity: 1; r: 6; }
+#us-map .dot.me { fill: #1f5f99; fill-opacity: 1; stroke-width: 2; }
+#us-map .hq { fill: #f2b01e; stroke: #8a6100; stroke-width: .8; }
+#us-map .lab { font-size: 12px; font-weight: 600; fill: #222; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+/* waffle by year */
+.waffle { display: flex; align-items: flex-end; gap: 4px; height: 270px; padding-top: 8px; border-bottom: 1px solid var(--line); }
+.waffle .col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+.waffle .stack { display: flex; flex-direction: column-reverse; gap: 3px; width: 100%; align-items: center; }
+.waffle .stack i { display: block; width: 100%; max-width: 22px; aspect-ratio: 1; border-radius: 3px; cursor: help; }
+.waffle .col span { font-size: 10.5px; color: var(--muted); margin-top: 4px; height: 14px; }
+#et-key { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+#et-key i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }

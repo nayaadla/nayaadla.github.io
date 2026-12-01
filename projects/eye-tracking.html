@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Eye Tracking and AI in Programming · Naya Adla</title>
-  <link rel="stylesheet" href="../assets/style.css?v=9">
+  <link rel="stylesheet" href="../assets/style.css?v=12">
 </head>
 <body>
 <nav>
@@ -31,6 +31,21 @@
   </header>
 
   <div class="content">
+    <div class="tiles">
+      <div><b>40</b><span>papers in our corpus</span></div>
+      <div><b>6</b><span>tiers of relevance</span></div>
+      <div><b>11</b><span>combine eye tracking + LLMs</span></div>
+      <div><b>2006–2026</b><span>years covered</span></div>
+    </div>
+
+    <div class="widget">
+      <h3>Papers in our corpus, by year</h3>
+      <p class="hint">Each square is one paper, colored by tier. Papers that combine eye tracking with large language models
+        (pink) only start appearing in 2022, and they make up a growing share of recent work. Hover over a square to see the paper.</p>
+      <div id="et-years" class="waffle"></div>
+      <div id="et-key" class="key"></div>
+    </div>
+
     <h2>Why this matters to me</h2>
     <p>AI tools are changing how people learn to code, and I want to understand what that means for the person in front
       of the screen, especially students. When I tutored and mentored, I learned that you understand someone's learning
@@ -67,5 +82,46 @@
 </main>
 
 <footer>© Copyright 2026 Naya Adla.</footer>
+<script>
+{
+  const T = ['Eye tracking + LLMs', 'Reviews of eye tracking in SE', 'Program comprehension classics', 'Recent eye tracking in SE (2024–26)', 'Tools & infrastructure', 'Human-AI & cognitive'];
+  const C = ['#b509ac', '#4e79a7', '#9fb3c8', '#59a14f', '#f28e2b', '#76b7b2'];
+  const P = [
+    [2024,0,'A Study on Developer Behaviors for Validating and Repairing LLM-Generated Code Using Eye Tracking and IDE Actions'],
+    [2023,0,'Observing How Students Program with ChatGPT'],[2025,0,'Design of an Eye-Tracking Study Towards Assessing the Impact of Generative AI Use on Code Summarization'],
+    [2025,0,'Eyes on the Code: Mapping Critical Thinking Through Eye-Tracking for Student-LLM Coding Interactions'],[2026,0,'EyeLayer: Integrating Human Attention Patterns into LLM-Based Code Summarization'],
+    [2022,0,'How Readable is Model-Generated Code? Examining Readability and Visual Inspection of GitHub Copilot'],[2024,0,'EyeTrans: Merging Human and Machine Attention for Neural Code Summarization'],
+    [2023,0,'Towards Modeling Human Attention from Eye Movements for Neural Source Code Summarization'],[2025,0,'Enhancing Code LLM Training with Programmer Attention'],
+    [2025,0,'EyeMulator: Improving Code Language Models by Mimicking Human Visual Attention'],[2025,0,'GazeCopilot: Evaluating Novel Gaze-Informed Prompting'],
+    [2015,1,'A Systematic Literature Review on the Usage of Eye-Tracking in Software Engineering'],[2024,1,'On Eye Tracking in Software Engineering'],
+    [2020,1,'A Practical Guide on Conducting Eye Tracking Studies in Software Engineering'],[2022,1,"Analysis of Software Developers' Coding Behavior: A Survey of Eye Tracking Research"],
+    [2025,1,'A Cookbook for Eye Tracking in Software Engineering'],[2010,2,'An Eye Tracking Study on camelCase and under_score Identifier Styles'],
+    [2012,2,'The impact of identifier style on effort and comprehension'],[2024,2,'An Eye Tracking Study Assessing Source Code Readability Rules for Program Comprehension'],
+    [2021,2,'Using Eye-Tracking Data to Compare Differences in Code Comprehension'],[2006,2,'An Eye-Tracking Methodology for Characterizing Program Comprehension'],
+    [2014,2,'An Eye Tracking Study of How Programmers Comprehend Source Code'],[2026,2,'The Effect of Comments on Program Comprehension: An Eye-Tracking Study'],
+    [2012,2,'Women and Men—Different but Equal: On the Impact of Identifier Style on Source Code Reading'],[2019,2,'Analysing Program Source Code Reading Skills With Eye Tracking'],
+    [2018,2,'Eye tracking analysis of computer program comprehension in programmers with dyslexia'],[2025,3,'An Exploratory Eye Tracking Study on How Developers Classify and Debug Python Code'],
+    [2026,3,'Do Developers Read Type Information? An Eye-Tracking Study on TypeScript'],[2026,3,'An Empirical Eye-Tracking Study of Cross-Lingual Program Comprehension and Debugging'],
+    [2025,3,'eye2vec: Learning Distributed Representations of Eye Movement'],[2024,3,'A Tale of Two Comprehensions? Analyzing Student Programmer Attention during Code Summarization'],
+    [2024,3,'Data Analysis Tools Affect Outcomes of Eye-Tracking Studies'],[2023,3,"An eye tracking study assessing the impact of background styling in code editors on novice programmers"],
+    [2022,3,'Collaborative eye tracking based code review through real-time shared gaze visualization'],[2024,4,'CodeGRITS: A Research Toolkit for Developer Behavior and Eye Tracking in IDE'],
+    [2018,4,'iTrace: Eye Tracking Infrastructure for Development Environments'],[2023,4,'iTrace-Toolkit: A Pipeline for Analyzing Eye-Tracking Data'],
+    [2024,5,'Integrating Large Language Model, EEG, and Eye-Tracking'],[2023,5,'Eye Tracking, Usability, and User Experience: A Systematic Review'],
+    [2023,5,'Summary of the Tenth International Workshop on Eye Movements in Programming (EMIP 2022)']
+  ];
+  function esc(x) { return String(x).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  const years = []; for (let y = 2006; y <= 2026; y++) years.push(y);
+  const el = document.getElementById('et-years');
+  el.innerHTML = years.map(function (y) {
+    const ps = P.filter(function (p) { return p[0] === y; }).sort(function (a, b) { return b[1] - a[1]; });
+    return '<div class="col"><div class="stack">' + ps.map(function (p) {
+      return '<i style="background:' + C[p[1]] + '" title="' + esc(p[2] + ' (' + p[0] + ')') + '"></i>'; }).join('') +
+      '</div><span>' + (y % 2 === 0 || ps.length ? "'" + String(y).slice(2) : '') + '</span></div>';
+  }).join('');
+  document.getElementById('et-key').innerHTML = T.map(function (t, i) {
+    const n = P.filter(function (p) { return p[1] === i; }).length;
+    return '<span><i style="background:' + C[i] + '"></i>' + esc(t) + ' (' + n + ')</span>'; }).join('');
+}
+</script>
 </body>
 </html>
