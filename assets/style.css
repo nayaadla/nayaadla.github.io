@@ -225,3 +225,14 @@ footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 20px 0 36
   .mapwrap, .sim .controls { grid-template-columns: 1fr; }
   .spec .plot img { height: 130px; }
 }
+/* geographic map */
+#hs-map .sea { fill: #f3f6f8; }
+#hs-map .ctx { fill: #e4e4e4; stroke: #fff; stroke-width: 0.6; }
+#hs-map .c { stroke: #fff; stroke-width: 0.8; cursor: pointer; transition: opacity .15s, stroke .15s; }
+#hs-map .c:hover { opacity: .85; }
+#hs-map .c.sel { stroke: #111; stroke-width: 1.6; }
+#hs-map circle.c { stroke: #111; stroke-width: 1; }
+#hs-map .labels text { font-size: 10px; fill: #222; paint-order: stroke; stroke: rgba(255,255,255,.75); stroke-width: 2.5px; pointer-events: none; }
+#hs-map:focus-within .c:focus { outline: none; stroke: #111; stroke-width: 2; }
+#hs-widget .mapwrap { grid-template-columns: 1fr; }
+#hs-widget .panel { max-width: 560px; }
