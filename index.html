@@ -2,131 +2,108 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>Naya Adla</title>
-  <meta name="description" content="Naya Adla: data science and AI research for communities.">
-  <link rel="stylesheet" href="assets/style.css">
+  <meta name="description" content="Naya Adla: data science and AI research at Stetson University.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <link rel="stylesheet" href="assets/folio.css">
 </head>
-<body>
-
-<nav>
-  <div class="wrap">
-    <a class="brand" href="index.html"><b>Naya</b> Adla</a>
-    <ul>
-      <li><a class="active" href="index.html">about</a></li>
-      <li><a href="projects.html">projects</a></li>
-      <!-- Add when CV is ready: <li><a href="assets/Naya_Adla_CV.pdf">cv</a></li> -->
-    </ul>
-  </div>
-</nav>
-
-<main class="wrap">
-
-  <header class="post-header">
-    <h1><b>Naya</b> Adla</h1>
-    <p class="desc">data scientist + AI researcher, digital artist, community builder</p>
-  </header>
-
-  <article class="about clearfix">
-    <div class="profile">
-      <img src="assets/img/naya.jpg" alt="Photo of Naya Adla"
-           onerror="this.outerHTML='<div class=&quot;photo-fallback&quot;>NA</div>'">
-      <div class="more-info">Stetson University<br>DeLand, FL · Washington, DC</div>
+<body class="fixed-top-nav sticky-bottom-footer">
+<header>
+  <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation">
+    <div class="container">
+      <a class="navbar-brand title font-weight-lighter" href="index.html"><span class="font-weight-bold">Naya</span> Adla</a>
+      <button class="navbar-toggler collapsed ml-auto" type="button" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+      </button>
+      <div class="collapse navbar-collapse text-right" id="navbarNav">
+        <ul class="navbar-nav ml-auto flex-nowrap">
+          <li class="nav-item active"><a class="nav-link" href="index.html">about <span class="sr-only">(current)</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="projects.html">projects</a></li>
+        </ul>
+      </div>
     </div>
+  </nav>
+</header>
 
-    <p>Hi! I'm Naya, a senior at <b>Stetson University</b> studying <b>Applied Mathematics (Data Science)</b> and
-      <b>Digital Arts</b>, with minors in Computer Science and Civic &amp; Social Responsibility. I grew up in
-      <b>Syria</b>, continued school in <b>Egypt</b>, and came to Stetson as a <b>first-generation student</b>.
-      That path taught me how much technology and access shape whose voices are heard, and it's why I build
-      tools that start from real people and real data.</p>
+<div class="container mt-5" role="main">
+  <div class="post">
+    <header class="post-header">
+      <h1 class="post-title"><span class="font-weight-bold">Naya</span> Adla</h1>
+      <p class="post-description-sub">Applied Mathematics &amp; Digital Arts · <a href="https://www.stetson.edu">Stetson University</a></p>
+    </header>
 
-    <p>My research uses <b>machine learning, signal processing and statistical modeling</b> on messy, real-world
-      data: <a href="projects/toadfish.html">underwater recordings</a> from a Florida lagoon,
-      <a href="projects/hate-speech.html">Arabic tweets</a> across the Middle East and North Africa, and
-      <a href="projects/police-staffing.html">140,000 police calls</a> from my college town. My work has been
-      funded twice by Stetson's SURE grant, and both projects won poster awards.</p>
-
-    <p>Going forward, I want to build <b>AI that brings people closer together</b>:</p>
-    <ul>
-      <li>tools that help communities understand each other across language, culture and politics</li>
-      <li>AI that supports learning for first-generation and underserved students</li>
-      <li>human-AI systems designed around how people actually think, feel and learn</li>
-    </ul>
-
-    <p>My approach is to <b>build, test with real data, and share</b>: I turn research into pipelines and
-      interactive apps that other people can use, explore and question. Outside the lab, I've spent more than
-      three years leading projects with people. As a <b>Bonner Student Coordinator</b>, I mentored 65 scholars,
-      kept the program running when its staff left mid-semester, and brought Notion into how the program is run.
-      I'm currently a <b>Research Associate at Jubilee USA Network</b> in Washington, DC.</p>
-  </article>
-
-  <h2>news</h2>
-  <table class="news">
-    <tr><td class="date">Dec 2026</td><td>Presenting my toadfish detection research at the <b>Acoustical Society of America</b> meeting in Baltimore.</td></tr>
-    <tr><td class="date">Nov 2026</td><td>My paper on acoustic indices for toadfish call detection is under review at <i>Proceedings of Meetings on Acoustics</i>.</td></tr>
-    <tr><td class="date">Sep 2026</td><td>Started as a <b>Research Associate</b> at Jubilee USA Network in Washington, DC.</td></tr>
-    <tr><td class="date">Apr 2026</td><td>Presented our <a href="projects/police-staffing.html">police staffing simulation</a> with the DeLand Police Department.</td></tr>
-    <tr><td class="date">2026</td><td>My toadfish research poster won the <b>Maris Award</b>. I'm the first Stetson student to receive the SURE grant twice.</td></tr>
-    <tr><td class="date">Summer 2025</td><td>National Bonner Foundation intern. I gave the opening at the Summer Leadership Institute (~400 people).</td></tr>
-  </table>
-
-  <h2><a href="projects.html">selected projects</a></h2>
-  <ol class="selected">
-    <li>
-      <a href="projects/toadfish.html"><img src="assets/img/toadfish-snr.jpg" alt="Detection error versus signal-to-noise ratio"></a>
-      <div>
-        <span class="badge">SENIOR THESIS · ASA 2026</span>
-        <a class="sel-title" href="projects/toadfish.html">Listening for Toadfish: When Can We Trust Automated Call Detection?</a>
-        <div class="sel-meta"><b>Naya Adla</b>, advised by Michael Schroeder and Nathan Wolek</div>
-        <p class="sel-body">I built a Python pipeline that tests five automated detectors against hand counts and
-          measures each recording's sound quality, plus an interactive app where anyone can explore the results and
-          try counting calls. Recording quality, especially signal-to-noise ratio, predicted when the detector could be trusted.</p>
-        <div class="btn-row">
-          <a class="btn" href="projects/toadfish.html">project page</a>
-          <a class="btn" href="https://github.com/nayaadla/website">code + app</a>
-        </div>
+    <article class="about-text clearfix">
+      <div class="profile">
+        <img src="assets/img/naya.jpg" alt="Photo of Naya Adla"
+             onerror="this.outerHTML='<div class=&quot;photo-fallback&quot;>NA</div>'">
+        <div class="more-info">Washington, DC</div>
       </div>
-    </li>
-    <li>
-      <a href="projects/hate-speech.html"><img src="assets/img/hate-speech-types.jpg" alt="Hate speech types by region"></a>
-      <div>
-        <span class="badge">SURE 2024 · HONORABLE MENTION</span>
-        <a class="sel-title" href="projects/hate-speech.html">Mapping Hate Speech Across the Arab World</a>
-        <div class="sel-meta"><b>Naya Adla</b>, Noureen Khalil, Tom Vogel</div>
-        <p class="sel-body">I built a pipeline that sorts Arabic tweets into seven sub-regions with Arabic place-name
-          keywords, and a Bayesian model (MCMC) that predicts offensive tweet counts by region and severity. Political
-          hate speech peaked in North Africa, while religious hate speech was highest in the Gulf.</p>
-        <div class="btn-row">
-          <a class="btn" href="projects/hate-speech.html">project page</a>
-        </div>
-      </div>
-    </li>
-    <li>
-      <a href="projects/police-staffing.html"><img src="assets/img/police-call-rate.jpg" alt="Police call rate by weekday and hour"></a>
-      <div>
-        <span class="badge">TEAM PROJECT · CITY PARTNER</span>
-        <a class="sel-title" href="projects/police-staffing.html">Simulating Police Staffing for a Growing City</a>
-        <div class="sel-meta">Sophie Bourget, Leonardo Giorgioni, Thomas Lamoureux, <b>Naya Adla</b>, Isabelle Condor Da Silva</div>
-        <p class="sel-body">An agent-based simulation built from about 140,000 real call records to test shift
-          schedules, officer counts and patrol zones for the DeLand Police Department. It showed coverage gaps around shift changes.</p>
-        <div class="btn-row">
-          <a class="btn" href="projects/police-staffing.html">project page</a>
-        </div>
-      </div>
-    </li>
-  </ol>
-  <a class="see-all" href="projects.html">see all projects →</a>
 
-  <div class="social">
-    <div class="icons">
+      <p>I'm a senior at <a href="https://www.stetson.edu">Stetson University</a>, double majoring in Applied
+        Mathematics (Data Science) and Digital Arts, with minors in Computer Science and Civic &amp; Social
+        Responsibility. I grew up in Syria, continued my education in Egypt, and came to Stetson on a full
+        scholarship as a first-generation college student.</p>
+
+      <p>I like working on problems that start with real people and real places. I've worked with about 200 hours
+        of underwater recordings to figure out when automated fish call detection can be trusted, mapped how hate
+        speech changes across Arabic-speaking regions, and worked with my team and the DeLand Police Department to
+        model how many officers the city actually needs. I'm the first Stetson student to receive the SURE research
+        grant twice, and both projects won poster awards.</p>
+
+      <p>Next, I want to build AI that helps people understand each other and gives students like me a fairer
+        chance to learn. You can see what I've built on my <a href="projects.html">projects</a> page.</p>
+    </article>
+
+    <h2 class="section">experience</h2>
+    <table class="experience">
+      <tr>
+        <td class="date">Sep – Dec 2026</td>
+        <td><span class="role">Research Associate</span> · <span class="org">Jubilee USA Network, Washington, DC</span>
+          <p>I support outreach to the faith communities and partners in Jubilee's network. I keep constituent records
+            up to date in NationBuilder and track dues outreach across our partner groups.</p></td>
+      </tr>
+      <tr>
+        <td class="date">2024 – 2026</td>
+        <td><span class="role">Undergraduate Researcher</span> · <span class="org">Stetson University</span>
+          <p>Stetson's SURE grant funded two of my projects, on Arabic hate speech and on oyster toadfish call detection.
+            The toadfish work became my senior thesis. It won the Maris Award, and I'm presenting it at the Acoustical
+            Society of America meeting in December 2026.</p></td>
+      </tr>
+      <tr>
+        <td class="date">Summer 2025</td>
+        <td><span class="role">National Bonner Intern</span> · <span class="org">The Bonner Foundation</span>
+          <p>I worked with campus directors to collect and verify data on 34,000 Bonner alumni. I also helped plan
+            sessions for the Summer Leadership Institute and gave its opening to about 400 people.</p></td>
+      </tr>
+      <tr>
+        <td class="date">2024 – 2026</td>
+        <td><span class="role">Bonner Student Coordinator</span> · <span class="org">Stetson University</span>
+          <p>I mentored all 65 Bonner Scholars, designed our program surveys, and brought Notion into how the program
+            runs. When our staff left mid-semester, I kept things going by emailing partners, placing first-years and
+            tracking service hours.</p></td>
+      </tr>
+    </table>
+
+    <div class="link-row">
       <a href="mailto:nadla@stetson.edu">email</a>
-      <a href="https://github.com/nayaadla">github</a>
       <a href="https://www.linkedin.com/in/naya-adleh/">linkedin</a>
+      <a href="https://www.youtube.com/results?search_query=From+Survival+to+Empowerment+Naya+Adla+TEDxStetsonU">tedx talk</a>
+      <a href="https://github.com/nayaadla">github</a>
     </div>
-    <div class="note">email is the best way to reach me!</div>
+    <p class="contact-note">nadla@stetson.edu</p>
   </div>
-</main>
+</div>
 
-<footer>© Copyright 2026 Naya Adla.</footer>
+<footer class="sticky-bottom mt-5" role="contentinfo">
+  <div class="container">© Copyright 2026 Naya Adla.</div>
+</footer>
+
+<script>
+{
+  const tog = document.querySelector('.navbar-toggler');
+  tog.addEventListener('click', function () { document.getElementById('navbarNav').classList.toggle('show'); });
+}
+</script>
 </body>
 </html>
