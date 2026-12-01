@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulating Police Staffing · Naya Adla</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="../index.html">Naya Adla</a>
+    <ul>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="page-head">
+    <a class="back" href="../index.html#projects">← All projects</a>
+    <h1>Simulating Police Staffing for a Growing City</h1>
+    <p class="lede">A five-person team project with the DeLand Police Department to replace a one-size-fits-all
+      staffing number with a model built from the city's own call data.</p>
+    <div class="facts">
+      <div><span>Team</span>Sophie Bourget, Leonardo Giorgioni, Thomas Lamoureux, Naya Adla, Isabelle Condor Da Silva</div>
+      <div><span>Partner</span>DeLand Police Department</div>
+      <div><span>Methods</span>Agent-based modeling, probability modeling, simulation</div>
+    </div>
+  </header>
+
+  <div class="content">
+    <h2>The question</h2>
+    <p>DeLand Police decide how many officers to hire using a general figure from the FBI. The department didn't
+      trust that number to reflect DeLand's actual needs. They asked: what is the best staffing setup for our city,
+      and how will our patrol zones hold up as the city grows?</p>
+
+    <h2>What we built</h2>
+    <ul>
+      <li><b>A cleaned call dataset.</b> We turned about 140,000 department call logs into usable data: call type,
+        priority, location, reporting district, and response, arrival and close times.</li>
+      <li><b>Model inputs drawn from real patterns.</b> We estimated expected calls per minute for every hour of the
+        week, the probability of a call in each reporting district, and travel and on-scene time for each of five priority levels.</li>
+      <li><b>An agent-based simulation.</b> Officers and calls are agents moving through a map of DeLand. This lets
+        us test what-if scenarios: more or fewer officers, different zone assignments and different shift schedules.</li>
+      <li><b>Zone optimization (in progress).</b> We're using city planning maps of expected growth through 2050 to
+        redraw patrol zones as needed.</li>
+    </ul>
+    <!-- Add a sentence here about which parts you built yourself, e.g. "I built ..." -->
+
+    <figure>
+      <img src="../assets/img/police-call-rate.jpg" alt="Heatmap of call rate by weekday and hour">
+      <figcaption>Call rate by weekday and hour, one of the inputs that drives the simulation.</figcaption>
+    </figure>
+
+    <h2>What we found</h2>
+    <div class="result">
+      The simulation showed coverage gaps around shift changes, such as on Friday nights and during events. It
+      pointed to an overlapping three-shift schedule, and the department responded positively to the recommendation.
+    </div>
+
+    <h2>What's next</h2>
+    <p>Validating the model against the department's current structure, then using the zone optimization routine to
+      plan for DeLand's growth.</p>
+  </div>
+</main>
+
+<footer><div class="wrap">© 2026 Naya Adla</div></footer>
+</body>
+</html>
