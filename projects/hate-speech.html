@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mapping Hate Speech Across the Arab World · Naya Adla</title>
-  <link rel="stylesheet" href="../assets/style.css?v=7">
+  <link rel="stylesheet" href="../assets/style.css?v=8">
 </head>
 <body>
 <nav>
@@ -67,7 +67,7 @@
     <h2>Explore the results</h2>
     <div class="widget" id="hs-widget">
       <h3>Hate speech across seven sub-regions</h3>
-      <p class="hint">Each color is one of the seven sub-regions in my study. The percentage in each circle is that sub-region's share of all offensive tweets in the study. Click a region to see the details, and use the buttons to change how offensive the tweets are.</p>
+      <p class="hint">Colors are grouped by region: blues for North Africa, greens for the Levant, and reds and oranges for the Gulf. Each shade is one of the seven sub-regions in my study. The percentage in each circle is that sub-region's share of all offensive tweets in the study. Click a region to see the details, and use the buttons to change how offensive the tweets are.</p>
       <div class="seg" role="group" aria-label="Offensiveness level">
         <button type="button" data-level="all" class="on">All levels</button>
         <button type="button" data-level="0">Least offensive</button>
@@ -113,14 +113,15 @@
 <script>
 {
   const SUB = {
-    mag: { name: 'Tunisia, Morocco, Algeria and Libya', short: 'Maghreb', region: 'North Africa', color: '#4e79a7', v: [202.3, 79.2, 57.3] },
-    egs: { name: 'Egypt and Sudan', short: 'Egypt & Sudan', region: 'North Africa', color: '#76b7b2', v: [37.3, 14.5, 10.5] },
-    plj: { name: 'Palestine and Jordan', short: 'Palestine & Jordan', region: 'Levant', color: '#59a14f', v: [113.9, 43.3, 32.0] },
-    syl: { name: 'Syria and Lebanon', short: 'Syria & Lebanon', region: 'Levant', color: '#d4a90f', v: [78.6, 30.4, 22.1] },
-    kwi: { name: 'Kuwait and Iraq', short: 'Kuwait & Iraq', region: 'Gulf', color: '#e15759', v: [179.4, 69.5, 50.3] },
-    qab: { name: 'Qatar and Bahrain', short: 'Qatar & Bahrain', region: 'Gulf', color: '#f28e2b', v: [10.2, 4.0, 2.9] },
-    yso: { name: 'Yemen, UAE, Saudi Arabia and Oman', short: 'Yemen, UAE, Saudi & Oman', region: 'Gulf', color: '#b07aa1', v: [181.2, 70.4, 51.0] }
+    mag: { name: 'Tunisia, Morocco, Algeria and Libya', short: 'Maghreb', region: 'North Africa', color: '#1f5f99', v: [202.3, 79.2, 57.3] },
+    egs: { name: 'Egypt and Sudan', short: 'Egypt & Sudan', region: 'North Africa', color: '#7fb3dc', v: [37.3, 14.5, 10.5] },
+    plj: { name: 'Palestine and Jordan', short: 'Palestine & Jordan', region: 'Levant', color: '#2e7d32', v: [113.9, 43.3, 32.0] },
+    syl: { name: 'Syria and Lebanon', short: 'Syria & Lebanon', region: 'Levant', color: '#8cc47e', v: [78.6, 30.4, 22.1] },
+    kwi: { name: 'Kuwait and Iraq', short: 'Kuwait & Iraq', region: 'Gulf', color: '#c0392b', v: [179.4, 69.5, 50.3] },
+    qab: { name: 'Qatar and Bahrain', short: 'Qatar & Bahrain', region: 'Gulf', color: '#f39c4a', v: [10.2, 4.0, 2.9] },
+    yso: { name: 'Yemen, UAE, Saudi Arabia and Oman', short: 'Yemen, UAE, Saudi & Oman', region: 'Gulf', color: '#e5735f', v: [181.2, 70.4, 51.0] }
   };
+  const REGION_COLOR = { 'North Africa': '#1f5f99', 'Levant': '#2e7d32', 'Gulf': '#c0392b' };
   const TYPES = {
     'Gulf':         { Political: 28, Religious: 135, Social: 41 },
     'Levant':       { Political: 20, Religious: 26,  Social: 13 },
@@ -131,8 +132,11 @@
   let level = 'all', sel = 'mag';
   const val = function (k) { const v = SUB[k].v; return level === 'all' ? v[0] + v[1] + v[2] : v[+level]; };
   function esc(x) { return String(x).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  chips.innerHTML = Object.keys(SUB).map(function (k) {
-    return '<button type="button" data-k="' + k + '"><i style="background:' + SUB[k].color + '"></i>' + esc(SUB[k].short) + '</button>';
+  chips.innerHTML = ['North Africa', 'Levant', 'Gulf'].map(function (r) {
+    return '<div class="cgroup"><span class="rname" style="color:' + REGION_COLOR[r] + '">' + r + '</span>' +
+      Object.keys(SUB).filter(function (k) { return SUB[k].region === r; }).map(function (k) {
+        return '<button type="button" data-k="' + k + '"><i style="background:' + SUB[k].color + '"></i>' + esc(SUB[k].short) + '</button>';
+      }).join('') + '</div>';
   }).join('');
   function pick(k) { sel = k; render(); }
   svg.querySelectorAll('.c, .bub').forEach(function (el) {
@@ -167,7 +171,7 @@
       '<div class="bars"><div class="bh">How offensive were this sub-region\'s tweets? <span>(predicted tweets · % of this sub-region)</span></div>' +
       v.map(function (x, i) { return '<div class="row' + (level !== 'all' && +level !== i ? ' faded' : '') + '"><span>' + LV[i] + '</span><div class="track"><div class="fill" style="width:' + (x / mxl * 100) + '%;background:' + s.color + '"></div></div><span class="num">' + Math.round(x) + ' <em>' + pct(x, vt) + '</em></span></div>'; }).join('') +
       '<div class="bh">What kind of hate speech? ' + esc(s.region) + ' region <span>(labeled tweets · % of region)</span></div>' +
-      ['Political', 'Religious', 'Social'].map(function (k) { return '<div class="row"><span>' + k + '</span><div class="track"><div class="fill" style="width:' + (ty[k] / mxt * 100) + '%;background:#555"></div></div><span class="num">' + ty[k] + ' <em>' + pct(ty[k], tt) + '</em></span></div>'; }).join('') +
+      ['Political', 'Religious', 'Social'].map(function (k) { return '<div class="row"><span>' + k + '</span><div class="track"><div class="fill" style="width:' + (ty[k] / mxt * 100) + '%;background:' + REGION_COLOR[s.region] + '"></div></div><span class="num">' + ty[k] + ' <em>' + pct(ty[k], tt) + '</em></span></div>'; }).join('') +
       '</div>';
   }
   document.querySelectorAll('#hs-widget .seg button').forEach(function (b) {
