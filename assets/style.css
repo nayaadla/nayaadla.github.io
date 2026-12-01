@@ -236,3 +236,23 @@ footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 20px 0 36
 #hs-map:focus-within .c:focus { outline: none; stroke: #111; stroke-width: 2; }
 #hs-widget .mapwrap { grid-template-columns: 1fr; }
 #hs-widget .panel { max-width: 560px; }
+/* categorical region map */
+#hs-map { border-radius: 6px; }
+#hs-map .c { stroke: #fff; stroke-width: 0.9; }
+#hs-map .c.dim { opacity: .55; }
+#hs-map .c.sel { opacity: 1; stroke: #222; stroke-width: 1.4; }
+#hs-map .labels text { font-size: 10.5px; font-weight: 500; }
+#hs-map .labels text.sm { font-size: 8px; font-weight: 400; }
+#hs-map .bub { cursor: pointer; }
+#hs-map .bub circle { stroke: #fff; stroke-width: 2; filter: drop-shadow(0 1px 2px rgba(0,0,0,.25)); }
+#hs-map .bub text { font-size: 11px; font-weight: 600; fill: #fff; pointer-events: none; }
+#hs-map .bub.sel circle { stroke: #222; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.chips button { font: inherit; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; cursor: pointer; min-height: 32px; }
+.chips button i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.chips button.on { border-color: #222; font-weight: 500; }
+.panel h4 .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+.bars .bh { font-size: 13px; color: var(--muted); margin: 12px 0 4px; }
+.bars .bh:first-child { margin-top: 0; }
+.bars .row.faded { opacity: .4; }
+#hs-widget .panel { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 6px; }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Listening for Toadfish · Naya Adla</title>
-  <link rel="stylesheet" href="../assets/style.css?v=5">
+  <link rel="stylesheet" href="../assets/style.css?v=6">
 </head>
 <body>
 <nav>
@@ -22,15 +22,15 @@
     <a class="back" href="../projects.html">← all projects</a>
     <h1>Listening for Toadfish: When Can We Trust Automated Call Detection?</h1>
     <p class="lede">Scientists study oyster toadfish by listening to hours of underwater recordings. I built a
-      pipeline to test automated call detectors, and an interactive app that lets anyone explore the results.</p>
+      pipeline to test automated call detectors and find out when their counts can be trusted.</p>
     <div class="facts">
       <div><span>Role</span>Lead researcher (senior thesis)</div>
       <div><span>Advisors</span>Dr. Michael Schroeder, Dr. Nathan Wolek</div>
-      <div><span>Tools</span>Python, pandas, SciPy, Matplotlib, Raven Pro, Streamlit</div>
+      <div><span>Tools</span>Python, pandas, SciPy, Matplotlib, Raven Pro</div>
       <div><span>Recognition</span>Maris Award; SURE grant; Acoustical Society of America meeting, Dec 2026</div>
     </div>
     <div class="links" style="margin-top:16px">
-      <a class="btn" href="https://github.com/nayaadla/website/tree/main/thesis-analysis">Analysis code</a> <a class="btn" href="https://github.com/nayaadla/website">Interactive app</a>
+      <a class="btn" href="https://github.com/nayaadla/website/tree/main/thesis-analysis">Analysis code</a>
     </div>
   </header>
 
@@ -92,8 +92,6 @@
       <li><b>An automated analysis pipeline in Python.</b> It merges detector counts with the indices, computes
         relative and absolute error, runs Kruskal–Wallis and correlation tests, and generates every figure,
         split by recording site, so the whole analysis can be rerun on new data.</li>
-      <li><b>An interactive Streamlit app.</b> Visitors can explore detector accuracy, see how energy and noise
-        affect it, compare settings, and listen to clips and guess the call count.</li>
     </ul>
 
     <div class="grid2">
