@@ -2,152 +2,179 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>projects | Naya Adla</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <link rel="stylesheet" href="assets/folio.css">
 </head>
-<body>
-
-<nav>
-  <div class="wrap">
-    <a class="brand" href="index.html"><b>Naya</b> Adla</a>
-    <ul>
-      <li><a href="index.html">about</a></li>
-      <li><a class="active" href="projects.html">projects</a></li>
-      <!-- Add when CV is ready: <li><a href="assets/Naya_Adla_CV.pdf">cv</a></li> -->
-    </ul>
-  </div>
-</nav>
-
-<main class="wrap">
-  <div class="page-title">
-    <h1>projects</h1>
-    <p>things I've built, from research pipelines to interactive apps.</p>
-    <div class="cats">
-      <a href="#research">research</a>
-      <a href="#machine-learning">machine learning</a>
-    </div>
-  </div>
-
-  <h2 class="cat-heading" id="research">research</h2>
-  <div class="grid">
-
-    <div class="card" tabindex="0">
-      <div class="thumb"><img src="assets/img/toadfish-map.jpg" alt="Map of Mosquito Lagoon recording sites"></div>
-      <div class="body">
-        <h3>Listening for Toadfish</h3>
-        <p>When can we trust automated detection of fish calls in noisy water?</p>
-        <div class="links-line"><a href="projects/toadfish.html">project page</a><a href="https://github.com/nayaadla/website">code + app</a></div>
+<body class="fixed-top-nav sticky-bottom-footer">
+<header>
+  <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation">
+    <div class="container">
+      <a class="navbar-brand title font-weight-lighter" href="index.html"><span class="font-weight-bold">Naya</span> Adla</a>
+      <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+      </button>
+      <div class="collapse navbar-collapse text-right" id="navbarNav">
+        <ul class="navbar-nav ml-auto flex-nowrap">
+          <li class="nav-item"><a class="nav-link" href="index.html">about</a></li>
+          <li class="nav-item active"><a class="nav-link" href="projects.html">projects <span class="sr-only">(current)</span></a></li>
+        </ul>
       </div>
-      <template>
-        <img src="assets/img/toadfish-snr.jpg" alt="Detection error versus signal-to-noise ratio">
-        <div class="m-body">
-          <h3>Listening for Toadfish: When Can We Trust Automated Call Detection?</h3>
-          <p>Scientists count oyster toadfish mating calls to study their behavior, but automated detectors are easily
-            thrown off by noise. Using recordings from two sites in Mosquito Lagoon, Florida, I built a Python pipeline
-            that tests five detector settings against hand counts, measures each recording's sound quality (SNR, energy,
-            entropy, ACI), and generates all the statistics and figures. I also built an interactive Streamlit app where
-            visitors explore the results and try counting calls themselves.</p>
-          <p><b>Result:</b> Recording quality predicts detector error. Signal-to-noise ratio mattered most, and energy
-            was the clearest single indicator. This work won the Maris Award and will be presented at the Acoustical
-            Society of America meeting in December 2026.</p>
-          <div class="btn-row"><a class="btn" href="projects/toadfish.html">project page</a><a class="btn" href="https://github.com/nayaadla/website">code + app</a></div>
-        </div>
-      </template>
     </div>
+  </nav>
+</header>
 
-    <div class="card" tabindex="0">
-      <div class="thumb"><img src="assets/img/hate-speech-heatmap.jpg" alt="Heatmap of offensive tweets by region"></div>
-      <div class="body">
-        <h3>Mapping Hate Speech Across the Arab World</h3>
-        <p>How online hate speech changes from region to region.</p>
-        <div class="links-line"><a href="projects/hate-speech.html">project page</a></div>
-      </div>
-      <template>
-        <img src="assets/img/hate-speech-types.jpg" alt="Hate speech types by region">
-        <div class="m-body">
-          <h3>Mapping Hate Speech Across the Arab World</h3>
-          <p>Most hate speech research treats Arabic as one block. Using the arHateDetector dataset (2019–2023), I built
-            Arabic place-name keyword lists to sort tweets into seven sub-regions, labeled them by severity and type
-            (political, religious, social), and fit a Bayesian negative binomial model with MCMC to predict offensive
-            tweet counts by region.</p>
-          <p><b>Result:</b> Political hate speech peaked in North Africa, while religious hate speech was highest in the
-            Gulf. Honorable Mention, Stetson Showcase.</p>
-          <div class="btn-row"><a class="btn" href="projects/hate-speech.html">project page</a></div>
-        </div>
-      </template>
-    </div>
-
-    <div class="card" tabindex="0">
-      <div class="thumb"><img src="assets/img/police-call-rate.jpg" alt="Police call rate heatmap"></div>
-      <div class="body">
-        <h3>Simulating Police Staffing</h3>
-        <p>An agent-based model of a city police department, built from 140,000 real calls.</p>
-        <div class="links-line"><a href="projects/police-staffing.html">project page</a></div>
-      </div>
-      <template>
-        <img src="assets/img/police-call-rate.jpg" alt="Police call rate by weekday and hour">
-        <div class="m-body">
-          <h3>Simulating Police Staffing for a Growing City</h3>
-          <p>The DeLand Police Department set officer numbers using a general FBI figure. In a five-person team, we
-            turned about 140,000 call logs into an agent-based simulation, with call volume by hour, call location
-            probabilities and priority levels, to test officer counts, shift schedules and patrol zones as the city grows.</p>
-          <p><b>Result:</b> The model showed coverage gaps around shift changes and pointed to an overlapping
-            three-shift schedule.</p>
-          <div class="btn-row"><a class="btn" href="projects/police-staffing.html">project page</a></div>
-        </div>
-      </template>
+<div class="container mt-5" role="main">
+  <div class="post">
+    <header class="post-header">
+      <h1 class="post-title">projects</h1>
+      <p class="post-description"></p>
+    </header>
+    <article>
+      <div class="projects">
+<a id="stetson-research" href="#stetson-research"><h2 class="category">stetson research</h2></a>
+<div class="row row-cols-1 row-cols-md-3">
+<div class="col">
+  <div class="card h-100 hoverable project-card" data-toggle="modal" data-target="#project-toadfish" role="button" tabindex="0" aria-label="Open details for Listening for Toadfish">
+    <figure><img src="assets/img/toadfish-map.jpg" class="card-img-top" alt="project thumbnail"></figure>
+    <div class="card-body">
+      <h2 class="card-title">Listening for Toadfish</h2>
+      <p class="card-text">automated detection of oyster toadfish calls in noisy lagoon recordings, and when we can trust it</p>
+      <div class="project-links"><a href="projects/toadfish.html" onclick="event.stopPropagation()">project page</a> <span class="project-links-sep">·</span> <a href="https://github.com/nayaadla/website" target="_blank" rel="noopener" onclick="event.stopPropagation()">code + app</a></div>
     </div>
   </div>
-
-  <h2 class="cat-heading" id="machine-learning">machine learning</h2>
-  <div class="grid">
-    <div class="card" tabindex="0">
-      <div class="thumb"><div class="code-thumb">CNN · ResNet50<br>SVM · logistic regression<br>k-means · DBSCAN · PCA<br>label propagation</div></div>
-      <div class="body">
-        <h3>ML Models from Scratch</h3>
-        <p>Supervised, unsupervised and semi-supervised models, implemented and documented.</p>
-        <div class="links-line"><a href="https://github.com/nayaadla/MLModels">github</a></div>
-      </div>
-      <template>
-        <div class="m-body" style="padding-top:44px">
-          <h3>Machine Learning Models from Scratch</h3>
-          <p>A documented collection of models I implemented in Python: a convolutional neural network, ResNet50
-            transfer learning, linear and logistic regression and SVMs (supervised); k-means, DBSCAN and PCA
-            (unsupervised); and label propagation and self-training (semi-supervised). Each file explains how the model
-            works alongside the code.</p>
-          <div class="btn-row"><a class="btn" href="https://github.com/nayaadla/MLModels">github</a></div>
+  <div class="modal fade project-modal" id="project-toadfish" tabindex="-1" role="dialog" aria-labelledby="project-toadfish-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="project-toadfish-title">Listening for Toadfish</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
         </div>
-      </template>
+        <div class="modal-body">
+          <img src="assets/img/toadfish-map.jpg" alt="Listening for Toadfish" class="img-fluid rounded mb-3">
+          <p>Scientists count oyster toadfish mating calls to study their behavior, but automated detectors are easily thrown off by noise. Using recordings from two sites in Mosquito Lagoon, Florida, I built a Python pipeline that tests five detector settings against hand counts, measures each recording&#x27;s sound quality (SNR, energy, entropy, ACI), and generates all the statistics and figures. I also built an interactive Streamlit app where visitors explore the results and try counting calls themselves.</p><p>Recording quality predicted detector error: signal-to-noise ratio mattered most, and energy was the clearest single indicator. This was my senior thesis. It won the Maris Award and will be presented at the Acoustical Society of America meeting (Dec 2026).</p>
+          <div class="project-links"><a href="projects/toadfish.html" onclick="event.stopPropagation()">project page</a> <span class="project-links-sep">·</span> <a href="https://github.com/nayaadla/website" target="_blank" rel="noopener" onclick="event.stopPropagation()">code + app</a></div>
+        </div>
+      </div>
     </div>
   </div>
-</main>
-
-<div class="modal-bg" id="modal-bg">
-  <div class="modal" role="dialog" aria-modal="true">
-    <button class="close" aria-label="Close">×</button>
-    <div id="modal-content"></div>
+</div>
+<div class="col">
+  <div class="card h-100 hoverable project-card" data-toggle="modal" data-target="#project-hatespeech" role="button" tabindex="0" aria-label="Open details for Mapping Hate Speech Across the Arab World">
+    <figure><img src="assets/img/hate-speech-types.jpg" class="card-img-top" alt="project thumbnail"></figure>
+    <div class="card-body">
+      <h2 class="card-title">Mapping Hate Speech Across the Arab World</h2>
+      <p class="card-text">how online hate speech changes across seven Arabic-speaking sub-regions</p>
+      <div class="project-links"><a href="projects/hate-speech.html" onclick="event.stopPropagation()">project page</a></div>
+    </div>
+  </div>
+  <div class="modal fade project-modal" id="project-hatespeech" tabindex="-1" role="dialog" aria-labelledby="project-hatespeech-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="project-hatespeech-title">Mapping Hate Speech Across the Arab World</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+        </div>
+        <div class="modal-body">
+          <img src="assets/img/hate-speech-types.jpg" alt="Mapping Hate Speech Across the Arab World" class="img-fluid rounded mb-3">
+          <p>Most hate speech research treats Arabic as one block. Using the arHateDetector dataset (2019–2023), I built Arabic place-name keyword lists to sort tweets into seven sub-regions, labeled them by severity and type (political, religious, social), and fit a Bayesian negative binomial model with MCMC to predict offensive tweet counts by region.</p><p>Political hate speech peaked in North Africa, while religious hate speech was highest in the Gulf. SURE grant project (2024), Honorable Mention at Stetson&#x27;s Showcase.</p>
+          <div class="project-links"><a href="projects/hate-speech.html" onclick="event.stopPropagation()">project page</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card h-100 hoverable project-card" data-toggle="modal" data-target="#project-police" role="button" tabindex="0" aria-label="Open details for Simulating Police Staffing">
+    <figure><img src="assets/img/police-call-rate.jpg" class="card-img-top" alt="project thumbnail"></figure>
+    <div class="card-body">
+      <h2 class="card-title">Simulating Police Staffing</h2>
+      <p class="card-text">an agent-based model of a city police department, built from 140,000 real calls</p>
+      <div class="project-links"><a href="projects/police-staffing.html" onclick="event.stopPropagation()">project page</a></div>
+    </div>
+  </div>
+  <div class="modal fade project-modal" id="project-police" tabindex="-1" role="dialog" aria-labelledby="project-police-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="project-police-title">Simulating Police Staffing</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+        </div>
+        <div class="modal-body">
+          <img src="assets/img/police-call-rate.jpg" alt="Simulating Police Staffing" class="img-fluid rounded mb-3">
+          <p>The DeLand Police Department set officer numbers using a general FBI figure. In a five-person team, we turned about 140,000 call logs into an agent-based simulation, with call volume by hour, call location probabilities and priority levels, to test officer counts, shift schedules and patrol zones as the city grows.</p><p>The model showed coverage gaps around shift changes and pointed to an overlapping three-shift schedule.</p>
+          <div class="project-links"><a href="projects/police-staffing.html" onclick="event.stopPropagation()">project page</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<a id="machine-learning" href="#machine-learning"><h2 class="category">machine learning</h2></a>
+<div class="row row-cols-1 row-cols-md-3">
+<div class="col">
+  <div class="card h-100 hoverable project-card" data-toggle="modal" data-target="#project-mlmodels" role="button" tabindex="0" aria-label="Open details for ML Models from Scratch">
+    <div class="code-thumb">CNN · ResNet50<br>SVM · logistic regression<br>k-means · DBSCAN · PCA<br>label propagation</div>
+    <div class="card-body">
+      <h2 class="card-title">ML Models from Scratch</h2>
+      <p class="card-text">supervised, unsupervised and semi-supervised models, implemented and documented in Python</p>
+      <div class="project-links"><a href="https://github.com/nayaadla/MLModels" target="_blank" rel="noopener" onclick="event.stopPropagation()">github</a></div>
+    </div>
+  </div>
+  <div class="modal fade project-modal" id="project-mlmodels" tabindex="-1" role="dialog" aria-labelledby="project-mlmodels-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="project-mlmodels-title">ML Models from Scratch</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+        </div>
+        <div class="modal-body">
+          
+          <p>A documented collection of models I implemented in Python: a convolutional neural network, ResNet50 transfer learning, linear and logistic regression and SVMs (supervised); k-means, DBSCAN and PCA (unsupervised); and label propagation and self-training (semi-supervised). Each file explains how the model works alongside the code.</p>
+          <div class="project-links"><a href="https://github.com/nayaadla/MLModels" target="_blank" rel="noopener" onclick="event.stopPropagation()">github</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+      </div>
+    </article>
   </div>
 </div>
 
-<footer>© Copyright 2026 Naya Adla.</footer>
+<footer class="sticky-bottom mt-5" role="contentinfo">
+  <div class="container">© Copyright 2026 Naya Adla.</div>
+</footer>
 
 <script>
-  const bg = document.getElementById('modal-bg');
-  const content = document.getElementById('modal-content');
-  function openCard(card) {
-    content.innerHTML = '';
-    content.appendChild(card.querySelector('template').content.cloneNode(true));
-    bg.classList.add('open');
-    document.body.style.overflow = 'hidden';
+{
+  let backdrop = null, current = null;
+  function openModal(id) {
+    current = document.querySelector(id); if (!current) return;
+    current.classList.add('show'); current.setAttribute('aria-hidden', 'false');
+    backdrop = document.createElement('div'); backdrop.className = 'modal-backdrop';
+    document.body.appendChild(backdrop); document.body.classList.add('modal-open');
   }
-  function closeModal() { bg.classList.remove('open'); document.body.style.overflow = ''; }
-  document.querySelectorAll('.card').forEach(card => {
-    card.addEventListener('click', e => { if (!e.target.closest('a')) openCard(card); });
-    card.addEventListener('keydown', e => { if (e.key === 'Enter') openCard(card); });
+  function closeModal() {
+    if (!current) return;
+    current.classList.remove('show'); current.setAttribute('aria-hidden', 'true');
+    if (backdrop) backdrop.remove(); document.body.classList.remove('modal-open'); current = null;
+  }
+  document.querySelectorAll('.project-card').forEach(function (c) {
+    c.addEventListener('click', function (e) { if (!e.target.closest('a')) openModal(c.dataset.target); });
+    c.addEventListener('keydown', function (e) { if (e.key === 'Enter') openModal(c.dataset.target); });
   });
-  bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('.close')) closeModal(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  document.querySelectorAll('.modal').forEach(function (m) {
+    m.addEventListener('click', function (e) {
+      if (e.target === m || e.target.closest('[data-dismiss="modal"]') || e.target.classList.contains('modal-dialog')) closeModal();
+    });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+  const tog = document.querySelector('.navbar-toggler');
+  tog.addEventListener('click', function () { document.getElementById('navbarNav').classList.toggle('show'); });
+}
 </script>
 </body>
 </html>
