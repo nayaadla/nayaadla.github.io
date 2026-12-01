@@ -167,3 +167,61 @@ footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 20px 0 36
   background: rgba(255,255,255,0.9); font-size: 22px; line-height: 34px; cursor: pointer; color: var(--text);
 }
 .modal .close:hover { color: var(--accent); }
+
+/* ---- Interactive widgets ---- */
+.widget { border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; margin: 18px 0 8px; background: #fff; }
+.widget h3 { font-size: 17px; font-weight: 500; margin: 0 0 4px; }
+.widget .hint { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.spec { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 6px; margin-bottom: 18px; }
+.spec .yaxis { position: relative; font-size: 11.5px; color: var(--muted); }
+.spec .yaxis span { position: absolute; right: 0; transform: translateY(-50%); }
+.spec .plot { position: relative; cursor: pointer; border-radius: 3px; overflow: hidden; }
+.spec .plot img { display: block; width: 100%; height: 170px; object-fit: fill; border: none; border-radius: 0; }
+.spec .band { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(255,255,255,.75); border-bottom: 1px dashed rgba(255,255,255,.75); background: rgba(255,255,255,.08); pointer-events: none; }
+.spec .band em { position: absolute; right: 6px; top: 2px; font-size: 11px; color: #fff; font-style: normal; text-shadow: 0 0 3px #000; }
+.spec .head { position: absolute; top: 0; bottom: 0; width: 2px; background: #35e0d0; box-shadow: 0 0 6px #35e0d0; left: 0; pointer-events: none; }
+.spec .xaxis { grid-column: 2; display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); }
+.spec .ctrl { grid-column: 2; display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+.spec .ctrl button, .seg button {
+  font: inherit; font-size: 14px; border: 1px solid var(--text); background: #fff; color: var(--text);
+  border-radius: 999px; padding: 4px 14px; cursor: pointer; min-height: 34px;
+}
+.spec .ctrl button:hover, .seg button:hover { border-color: var(--accent); color: var(--accent); }
+.spec .ctrl .t { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.spec .label { grid-column: 2; font-weight: 500; font-size: 15px; }
+
+.seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.seg button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.mapwrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.tilemap svg { width: 100%; height: auto; display: block; }
+.tilemap rect { cursor: pointer; stroke: #fff; stroke-width: 2; transition: opacity .15s; }
+.tilemap g.dim rect { opacity: .35; }
+.tilemap text { font-size: 11px; fill: #fff; pointer-events: none; font-weight: 500; }
+.tilemap text.dark { fill: #222; }
+.legend { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-top: 6px; }
+.legend .ramp { flex: 1; height: 8px; border-radius: 4px; }
+.panel h4 { margin: 0 0 2px; font-size: 17px; font-weight: 500; }
+.panel .sub { color: var(--muted); font-size: 13.5px; margin-bottom: 12px; }
+.bars .row { display: grid; grid-template-columns: 130px minmax(0,1fr) 46px; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 6px; }
+.bars .track { background: var(--bg-soft); height: 12px; border-radius: 6px; overflow: hidden; }
+.bars .fill { height: 100%; border-radius: 6px; background: var(--accent); }
+.bars .num { text-align: right; font-variant-numeric: tabular-nums; }
+.panel .note { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+
+.sim .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin-bottom: 14px; }
+.sim label { display: block; font-size: 14px; font-weight: 500; }
+.sim label span { color: var(--accent); font-variant-numeric: tabular-nums; }
+.sim input[type=range] { width: 100%; accent-color: var(--accent); }
+.sim select { font: inherit; font-size: 15px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; width: 100%; min-height: 36px; }
+.sim .chart { position: relative; height: 240px; }
+.sim .chart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sim .stats { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 10px; font-size: 14px; }
+.sim .stats b { font-size: 20px; font-weight: 500; display: block; }
+.sim .stats .bad b { color: #c0392b; }
+.sim .key { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.sim .key i { display: inline-block; width: 12px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+.disclaimer { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+@media (max-width: 700px) {
+  .mapwrap, .sim .controls { grid-template-columns: 1fr; }
+  .spec .plot img { height: 130px; }
+}

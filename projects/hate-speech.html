@@ -64,6 +64,28 @@
       </figure>
     </div>
 
+    <h2>Explore the results</h2>
+    <div class="widget" id="hs-widget">
+      <h3>Hate speech across seven sub-regions</h3>
+      <p class="hint">Click a country to see its sub-region. Use the buttons to change how offensive the tweets are.</p>
+      <div class="seg" role="group" aria-label="Offensiveness level">
+        <button type="button" data-level="all" class="on">All levels</button>
+        <button type="button" data-level="0">Least offensive</button>
+        <button type="button" data-level="1">Moderately offensive</button>
+        <button type="button" data-level="2">Most offensive</button>
+      </div>
+      <div class="mapwrap">
+        <div class="tilemap">
+          <svg id="hs-map" viewBox="0 0 545 225" role="img" aria-label="Tile map of Arabic-speaking countries colored by predicted offensive tweet count"></svg>
+          <div class="legend"><span id="hs-min">0</span><div class="ramp" style="background:linear-gradient(90deg,#f6e3f4,#b509ac,#4a0446)"></div><span id="hs-max">0</span></div>
+        </div>
+        <div class="panel" id="hs-panel" aria-live="polite"></div>
+      </div>
+      <p class="disclaimer">Each square is a country, arranged roughly by geography (not to scale). Countries in the same
+        sub-region share one value. Counts by sub-region are predicted by the Bayesian negative binomial model; hate speech
+        types are labeled tweet counts for the three broader regions (401 tweets).</p>
+    </div>
+
     <h2>What I found</h2>
     <div class="result">
       Hate speech follows regional lines. Political hate speech peaked in North Africa, while religious hate
@@ -88,5 +110,72 @@
 </main>
 
 <footer>© Copyright 2026 Naya Adla.</footer>
+<script>
+{
+  const SUB = {
+    egs: { name: 'Egypt and Sudan', region: 'North Africa', v: [37.3, 14.5, 10.5] },
+    kwi: { name: 'Kuwait and Iraq', region: 'Gulf', v: [179.4, 69.5, 50.3] },
+    plj: { name: 'Palestine and Jordan', region: 'Levant', v: [113.9, 43.3, 32.0] },
+    qab: { name: 'Qatar and Bahrain', region: 'Gulf', v: [10.2, 4.0, 2.9] },
+    syl: { name: 'Syria and Lebanon', region: 'Levant', v: [78.6, 30.4, 22.1] },
+    mag: { name: 'Tunisia, Morocco, Algeria and Libya', region: 'North Africa', v: [202.3, 79.2, 57.3] },
+    yso: { name: 'Yemen, UAE, Saudi Arabia and Oman', region: 'Gulf', v: [181.2, 70.4, 51.0] }
+  };
+  const TYPES = {
+    'Gulf':         { Political: 28, Religious: 135, Social: 41 },
+    'Levant':       { Political: 20, Religious: 26,  Social: 13 },
+    'North Africa': { Political: 80, Religious: 35,  Social: 23 }
+  };
+  const TILES = [
+    ['Tunisia','TN','mag',2,0],['Lebanon','LB','syl',5,0],['Syria','SY','syl',6,0],
+    ['Morocco','MA','mag',0,1],['Algeria','DZ','mag',1,1],['Libya','LY','mag',2,1],['Egypt','EG','egs',3,1],
+    ['Palestine','PS','plj',4,1],['Jordan','JO','plj',5,1],['Iraq','IQ','kwi',6,1],['Kuwait','KW','kwi',7,1],
+    ['Sudan','SD','egs',3,2],['Saudi Arabia','SA','yso',6,2],['Bahrain','BH','qab',7,2],['Qatar','QA','qab',8,2],['UAE','AE','yso',9,2],
+    ['Yemen','YE','yso',7,3],['Oman','OM','yso',9,3]
+  ];
+  const svg = document.getElementById('hs-map'), panel = document.getElementById('hs-panel');
+  let level = 'all', sel = 'mag';
+  const val = function (k) { const v = SUB[k].v; return level === 'all' ? v[0] + v[1] + v[2] : v[+level]; };
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function hex(h) { return [1,3,5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  const C0 = hex('#f6e3f4'), C1 = hex('#b509ac'), C2 = hex('#4a0446');
+  function color(t) { const a = t < .5 ? C0 : C1, b = t < .5 ? C1 : C2, u = t < .5 ? t * 2 : (t - .5) * 2;
+    return 'rgb(' + [0,1,2].map(function (i) { return Math.round(lerp(a[i], b[i], u)); }).join(',') + ')'; }
+  function esc(x) { return String(x).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function render() {
+    const vals = Object.keys(SUB).map(val), mx = Math.max.apply(null, vals);
+    document.getElementById('hs-min').textContent = '0';
+    document.getElementById('hs-max').textContent = Math.round(mx);
+    const S = 50, G = 4;
+    svg.innerHTML = TILES.map(function (t) {
+      const v = val(t[2]), f = v / mx, c = color(f);
+      return '<g class="' + (t[2] === sel ? '' : 'dim') + '" data-k="' + t[2] + '" tabindex="0" role="button" aria-label="' + esc(t[0]) + '">' +
+        '<rect x="' + (t[3] * (S + G) + 2) + '" y="' + (t[4] * (S + G) + 6) + '" width="' + S + '" height="' + S + '" rx="6" fill="' + c + '"><title>' + esc(t[0] + ': ' + SUB[t[2]].name) + '</title></rect>' +
+        '<text class="' + (f < .35 ? 'dark' : '') + '" x="' + (t[3] * (S + G) + 2 + S / 2) + '" y="' + (t[4] * (S + G) + 6 + S / 2 + 3) + '" text-anchor="middle">' + esc(t[1]) + '</text></g>';
+    }).join('');
+    svg.querySelectorAll('g').forEach(function (g) {
+      g.addEventListener('click', function () { sel = g.dataset.k; render(); });
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sel = g.dataset.k; render(); } });
+    });
+    const s = SUB[sel], v = s.v, lv = ['Least offensive', 'Moderately offensive', 'Most offensive'];
+    const mxl = Math.max.apply(null, v), ty = TYPES[s.region], mxt = Math.max(ty.Political, ty.Religious, ty.Social);
+    const rank = Object.keys(SUB).sort(function (a, b) { return val(b) - val(a); }).indexOf(sel) + 1;
+    panel.innerHTML = '<h4>' + esc(s.name) + '</h4><div class="sub">' + esc(s.region) + ' · ranks #' + rank + ' of 7 for ' +
+      (level === 'all' ? 'all levels' : esc(lv[+level].toLowerCase())) + '</div>' +
+      '<div class="bars"><div style="font-size:13px;color:#6c757d;margin-bottom:4px">Predicted offensive tweets</div>' +
+      v.map(function (x, i) { return '<div class="row"><span>' + lv[i] + '</span><div class="track"><div class="fill" style="width:' + (x / mxl * 100) + '%"></div></div><span class="num">' + x.toFixed(1) + '</span></div>'; }).join('') +
+      '<div style="font-size:13px;color:#6c757d;margin:12px 0 4px">Hate speech type, ' + esc(s.region) + ' (tweets)</div>' +
+      ['Political', 'Religious', 'Social'].map(function (k) { return '<div class="row"><span>' + k + '</span><div class="track"><div class="fill" style="width:' + (ty[k] / mxt * 100) + '%;background:#6c4a8a"></div></div><span class="num">' + ty[k] + '</span></div>'; }).join('') +
+      '</div>';
+  }
+  document.querySelectorAll('#hs-widget .seg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#hs-widget .seg button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on'); level = b.dataset.level; render();
+    });
+  });
+  render();
+}
+</script>
 </body>
 </html>
