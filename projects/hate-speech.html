@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapping Hate Speech Across the Arab World · Naya Adla</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="../index.html">Naya Adla</a>
+    <ul>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="page-head">
+    <a class="back" href="../index.html#projects">← All projects</a>
+    <h1>Mapping Hate Speech Across the Arab World</h1>
+    <p class="lede">Arabic is one of the most-used languages on social media, but most hate speech research
+      treats it as one block. I built a pipeline to see how hate speech changes from region to region.</p>
+    <div class="facts">
+      <div><span>Role</span>Lead researcher (SURE grant, summer 2024)</div>
+      <div><span>Collaborators</span>Noureen Khalil, Tom Vogel</div>
+      <div><span>Tools</span>Python, pandas, NumPy, Matplotlib, Bayesian modeling (MCMC)</div>
+      <div><span>Recognition</span>Honorable Mention, Stetson Showcase</div>
+    </div>
+  </header>
+
+  <div class="content">
+    <h2>The question</h2>
+    <p>The Arab world is made up of many dialects, cultures and political situations. Does online hate speech
+      look the same everywhere, or does what people attack, and how harshly, depend on where they are?</p>
+
+    <h2>What I built</h2>
+    <ul>
+      <li><b>A regional sorting step.</b> Using the arHateDetector dataset of Arabic tweets (2019–2023), I divided
+        the region into seven sub-regions by cultural and linguistic similarity and built Arabic keyword lists of
+        cities and landmarks to assign tweets to each one.</li>
+      <li><b>Labels for severity and type.</b> I classified tweets into three offensiveness levels and three types
+        of hate speech: political, religious and social. This identified 1,218 offensive tweets by sub-region and 401 by type.</li>
+      <li><b>A Bayesian model.</b> I fit a negative binomial regression with MCMC to predict offensive tweet counts
+        by sub-region and severity, and checked it with posterior predictive checks.</li>
+      <li><b>3D and heatmap visualizations</b> to compare regions at a glance.</li>
+    </ul>
+
+    <figure>
+      <img src="../assets/img/hate-speech-keywords.jpg" alt="Table of Arabic keywords used for each sub-region">
+      <figcaption>Examples of the Arabic place-name keywords used to assign tweets to seven sub-regions.</figcaption>
+    </figure>
+
+    <div class="grid2">
+      <figure>
+        <img src="../assets/img/hate-speech-types.jpg" alt="3D bar chart of social, religious and political hate speech by region">
+        <figcaption>Hate speech types by region.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/hate-speech-model-check.jpg" alt="Observed versus predicted tweet counts">
+        <figcaption>Model check: predicted counts track the observed counts closely.</figcaption>
+      </figure>
+    </div>
+
+    <h2>What I found</h2>
+    <div class="result">
+      Hate speech follows regional lines. Political hate speech peaked in North Africa, while religious hate
+      speech was highest in the Gulf. Tunisia, Morocco, Algeria and Libya had the highest predicted offensive
+      tweet counts, and Qatar and Bahrain had the fewest.
+    </div>
+    <figure>
+      <img src="../assets/img/hate-speech-heatmap.jpg" alt="Heatmap of predicted tweet counts by sub-region and offensiveness level">
+      <figcaption>Predicted offensive tweet counts by sub-region and severity.</figcaption>
+    </figure>
+
+    <h2>What's next</h2>
+    <p>Keyword matching missed many tweets that didn't name a place, and the data leaned heavily on COVID-era
+      conversation. My next step is to replace the keyword filter with an NLP classifier, so the system can detect
+      region and type of hate speech directly from the language of a tweet.</p>
+  </div>
+</main>
+
+<footer><div class="wrap">© 2026 Naya Adla</div></footer>
+</body>
+</html>

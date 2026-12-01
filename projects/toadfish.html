@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Listening for Toadfish · Naya Adla</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="../index.html">Naya Adla</a>
+    <ul>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="page-head">
+    <a class="back" href="../index.html#projects">← All projects</a>
+    <h1>Listening for Toadfish: When Can We Trust Automated Call Detection?</h1>
+    <p class="lede">Scientists study oyster toadfish by listening to hours of underwater recordings. I built a
+      pipeline to test automated call detectors, and an interactive app that lets anyone explore the results.</p>
+    <div class="facts">
+      <div><span>Role</span>Lead researcher (senior thesis)</div>
+      <div><span>Advisors</span>Dr. Michael Schroeder, Dr. Nathan Wolek</div>
+      <div><span>Tools</span>Python, pandas, SciPy, Matplotlib, Raven Pro, Streamlit</div>
+      <div><span>Recognition</span>Maris Award; ASA meeting, Dec 2026</div>
+    </div>
+    <div class="links" style="margin-top:16px">
+      <a class="btn primary" href="https://github.com/nayaadla/website">Code &amp; interactive app</a>
+    </div>
+  </header>
+
+  <div class="content">
+    <h2>The question</h2>
+    <p>Male oyster toadfish make a low "boatwhistle" call (about 100–250 Hz) to attract mates. Counting these
+      calls by ear takes a long time, so researchers use automated detectors. But detectors are easily thrown
+      off by noise, and their accuracy changes from one recording to the next. I wanted to know: can simple
+      measurements of a recording's sound quality tell us, ahead of time, whether the detector's count will be trustworthy?</p>
+
+    <figure>
+      <img src="../assets/img/toadfish-map.jpg" alt="Map of Mosquito Lagoon, Florida, showing the Visitor Center and Eldora recording sites">
+      <figcaption>Two HydroMoth recorders in Mosquito Lagoon, Florida (Canaveral National Seashore) collected 2,400 five-minute clips in 2022.</figcaption>
+    </figure>
+
+    <h2>Listen</h2>
+    <p>Here are the first 30 seconds from each site. Try counting the boatwhistle calls yourself. That's the job the detector is trying to automate.</p>
+    <div class="audio-row">
+      <div>Eldora<audio controls preload="none" src="../assets/audio/eldora-30s.mp3"></audio></div>
+      <div>Visitor Center<audio controls preload="none" src="../assets/audio/visitor-center-30s.mp3"></audio></div>
+    </div>
+
+    <h2>What I built</h2>
+    <ul>
+      <li><b>A detector test bench.</b> I ran Raven Pro's Band-Limited Energy Detector (BLED) with five
+        different parameter settings (T1–T5) and compared each one against two independent hand counts of ten recordings.</li>
+      <li><b>A sound-quality profile for every recording.</b> I computed four acoustic indices for each clip:
+        signal-to-noise ratio (SNR), energy, entropy and the acoustic complexity index (ACI).</li>
+      <li><b>An automated analysis pipeline in Python.</b> It merges detector counts with the indices, computes
+        relative and absolute error, runs Kruskal–Wallis and correlation tests, and generates every figure,
+        split by recording site, so the whole analysis can be rerun on new data.</li>
+      <li><b>An interactive Streamlit app.</b> Visitors can explore detector accuracy, see how energy and noise
+        affect it, compare settings, and listen to clips and guess the call count.</li>
+    </ul>
+
+    <div class="grid2">
+      <figure>
+        <img src="../assets/img/toadfish-boxplot.jpg" alt="Box plot of relative error for detector settings T1 to T5">
+        <figcaption>Detector settings vary widely: T1 came closest to the hand counts, T2 missed almost every call, and T5 overcounted heavily.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/toadfish-snr.jpg" alt="Scatter plot of relative error against SNR by site">
+        <figcaption>The largest errors come from low-SNR (noisier) recordings.</figcaption>
+      </figure>
+    </div>
+
+    <h2>What I found</h2>
+    <div class="result">
+      Recording quality predicts how much to trust the detector. SNR was the strongest overall factor, with
+      cleaner recordings producing lower error. Energy was the clearest single indicator: higher energy went with lower
+      detection error, with the strongest link for setting T2 (r = −0.61).
+    </div>
+    <figure>
+      <img src="../assets/img/toadfish-correlation.jpg" alt="Correlation matrix between detector errors and acoustic indices">
+      <figcaption>Correlations between each detector's error and the four acoustic indices.</figcaption>
+    </figure>
+
+    <h2>What's next</h2>
+    <p>I plan to expand the test set to 25–30 recordings to confirm the SNR trend statistically. I also want to
+      compare this signal-processing approach with a machine learning detector, the CNN framework in OpenSoundscape,
+      on the same hand-counted data, to see when learned features beat fixed thresholds in noisy water.</p>
+  </div>
+</main>
+
+<footer><div class="wrap">© 2026 Naya Adla</div></footer>
+</body>
+</html>
