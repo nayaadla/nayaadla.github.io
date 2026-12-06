@@ -6,7 +6,7 @@
   <title>Naya Adla</title>
   <meta name="description" content="Naya Adla: data science and AI research at Stetson University.">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
-  <link rel="stylesheet" href="assets/folio.css?v=16">
+  <link rel="stylesheet" href="assets/folio.css?v=17">
 </head>
 <body class="fixed-top-nav sticky-bottom-footer">
 <header>
@@ -45,8 +45,6 @@
         I'm a first-generation college student, and this December I'm finishing a double major in Applied Mathematics
         (Data Science) and Digital Arts.</p>
 
-      <p class="tedx-clips"><span>From my TEDx talk:</span> <a href="https://www.youtube.com/watch?v=i0yrKNqcpv8&amp;t=40s" target="_blank" rel="noopener">▶ Conflict in Aleppo <em>0:40</em></a> <a href="https://www.youtube.com/watch?v=i0yrKNqcpv8&amp;t=93s" target="_blank" rel="noopener">▶ Life in Egypt <em>1:33</em></a> <a href="https://www.youtube.com/watch?v=i0yrKNqcpv8&amp;t=335s" target="_blank" rel="noopener">▶ Overcoming rejection <em>5:35</em></a> <a href="https://www.youtube.com/watch?v=i0yrKNqcpv8&amp;t=613s" target="_blank" rel="noopener">▶ Growth at Stetson <em>10:13</em></a> <a href="https://www.youtube.com/watch?v=i0yrKNqcpv8&amp;t=765s" target="_blank" rel="noopener">▶ From survival to empowerment <em>12:45</em></a></p>
-
       <p>Most of what I've learned came from working with people. As a Bonner Scholar, I tutored math at the
         <a href="projects.html#community">Chisholm Community Center</a>, where I built dashboards to see where students
         were getting stuck. As a Bonner Student Coordinator, I mentored 65 scholars and kept the program running when
@@ -62,6 +60,30 @@
       <p>Next, I want to build AI that helps people understand each other and gives students like me a fairer chance
         to learn.</p>
     </article>
+
+    <h2 class="section">my TEDx talk</h2>
+    <p class="tedx-sub"><i>From Survival to Empowerment</i>, TEDxStetsonU. Pick a moment to jump to it.</p>
+    <div class="tedx">
+      <div class="tedx-frame">
+        <iframe id="tedx-player" src="https://www.youtube-nocookie.com/embed/i0yrKNqcpv8?rel=0" title="Naya Adla, From Survival to Empowerment, TEDxStetsonU" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      </div>
+      <div class="tedx-chapters">
+        <button type="button" data-t="40"><b>Conflict in Aleppo</b><em>0:40</em></button>
+        <button type="button" data-t="93"><b>Life in Egypt</b><em>1:33</em></button>
+        <button type="button" data-t="335"><b>Overcoming rejection</b><em>5:35</em></button>
+        <button type="button" data-t="613"><b>Growth at Stetson</b><em>10:13</em></button>
+        <button type="button" data-t="765"><b>From survival to empowerment</b><em>12:45</em></button>
+      </div>
+    </div>
+    <script>
+      document.querySelectorAll('.tedx-chapters button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('.tedx-chapters button').forEach(function (x) { x.classList.remove('on'); });
+          b.classList.add('on');
+          document.getElementById('tedx-player').src = 'https://www.youtube-nocookie.com/embed/i0yrKNqcpv8?rel=0&autoplay=1&start=' + b.dataset.t;
+        });
+      });
+    </script>
 
     <h2 class="section">experience</h2>
     <table class="experience">
