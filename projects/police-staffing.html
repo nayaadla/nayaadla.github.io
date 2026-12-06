@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Simulating Police Staffing · Naya Adla</title>
-  <link rel="stylesheet" href="../assets/style.css?v=14">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="../assets/style.css?v=15">
 </head>
 <body>
 <nav>
@@ -92,7 +93,7 @@
           <input id="sim-hand" type="range" min="0" max="60" step="5" value="30"></div>
       </div>
       <div class="chart"><svg id="sim-svg" role="img" aria-label="Chart of officers needed and officers available by hour"></svg></div>
-      <div class="key"><span><i style="background:#d9c3d8"></i>officers needed</span><span><i style="background:#c0392b"></i>coverage gap</span><span><i style="background:#b509ac;height:3px"></i>officers available</span></div>
+      <div class="key"><span><i style="background:#b9dcd8"></i>officers needed</span><span><i style="background:#c0392b"></i>coverage gap</span><span><i style="background:#0f766e;height:3px"></i>officers available</span></div>
       <div class="stats" aria-live="polite">
         <div id="sim-gaps"><b>0</b>hours with a gap</div>
         <div id="sim-worst"><b>–</b>worst hour</div>
@@ -116,7 +117,13 @@
   </div>
 </main>
 
-<footer>© Copyright 2026 Naya Adla.</footer>
+<footer class="site-footer">
+  <div class="foot-wrap">
+    <div class="foot-name"><b>Naya</b> Adla</div>
+    <div class="foot-links"><a href="mailto:nadla@stetson.edu">email</a><a href="https://www.linkedin.com/in/naya-adleh/">linkedin</a><a href="../assets/Naya_Adla_CV.pdf" target="_blank" rel="noopener">cv</a></div>
+    <div class="foot-copy">© 2026 Naya Adla</div>
+  </div>
+</footer>
 <script>
 {
   const L = [
@@ -162,12 +169,12 @@
     for (let h = 0; h < 24; h++) {
       const gap = r.need[h] > r.avail[h] + 1e-9;
       if (gap) { gaps++; const s = r.need[h] - r.avail[h]; if (s > worstShort) { worstShort = s; worst = h; } }
-      out += '<rect x="' + (x(h) + ((W - pl - pr) / 24 - bw) / 2) + '" y="' + y(r.need[h]) + '" width="' + bw + '" height="' + (y(0) - y(r.need[h])) + '" rx="2" fill="' + (gap ? '#c0392b' : '#d9c3d8') + '"><title>' + hourLabel(h) + ': needs ' + r.need[h].toFixed(1) + ', free ' + r.avail[h].toFixed(1) + '</title></rect>';
+      out += '<rect x="' + (x(h) + ((W - pl - pr) / 24 - bw) / 2) + '" y="' + y(r.need[h]) + '" width="' + bw + '" height="' + (y(0) - y(r.need[h])) + '" rx="2" fill="' + (gap ? '#c0392b' : '#b9dcd8') + '"><title>' + hourLabel(h) + ': needs ' + r.need[h].toFixed(1) + ', free ' + r.avail[h].toFixed(1) + '</title></rect>';
       if (W > 520 || h % 3 === 0) out += '<text x="' + (x(h) + (W - pl - pr) / 48) + '" y="' + (H - 7) + '" text-anchor="middle" font-size="10.5" fill="#888">' + hourLabel(h) + '</text>';
     }
     let path = '';
     for (let h = 0; h < 24; h++) path += (h ? 'L' : 'M') + x(h) + ' ' + y(r.avail[h]) + 'L' + x(h + 1) + ' ' + y(r.avail[h]);
-    out += '<path d="' + path + '" fill="none" stroke="#b509ac" stroke-width="2.5"/>';
+    out += '<path d="' + path + '" fill="none" stroke="#0f766e" stroke-width="2.5"/>';
     svg.innerHTML = out;
     $('sim-gaps').innerHTML = '<b>' + gaps + '</b>hours with a gap';
     $('sim-gaps').className = gaps ? 'bad' : '';

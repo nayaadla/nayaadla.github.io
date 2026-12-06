@@ -3,8 +3,8 @@
   --global-bg-color: #fff;
   --global-text-color: #000;
   --global-text-color-light: #828282;
-  --global-theme-color: #b509ac;
-  --global-hover-color: #b509ac;
+  --global-theme-color: #0f766e;
+  --global-hover-color: #0f766e;
   --global-card-bg-color: #fff;
   --global-divider-color: rgba(0, 0, 0, 0.1);
 }
@@ -244,3 +244,52 @@ h2.section a { color: var(--global-text-color); }
 .chapters .cards b { display: block; font-weight: 500; font-size: 0.92rem; padding: 10px 12px; }
 .chapters .closing { font-size: 1.08rem; font-style: italic; border-left: 3px solid var(--global-theme-color); padding-left: 14px; margin-top: 1rem; }
 @media (max-width: 760px) { .chapters .pics, .chapters .cards { grid-template-columns: 1fr; } }
+
+/* ---- design refresh (v22) ---- */
+body { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 400; font-size: 1rem; line-height: 1.65; }
+.card .card-text, .project-modal .modal-body p { font-weight: 400; }
+.post-header .post-title, h2.section, .chapters h3, .navbar-brand, .card-title, .project-modal .modal-title,
+.tedx-title, .foot-name { font-family: "Fraunces", Georgia, serif; }
+.post-header .post-title { font-size: 3rem; font-weight: 400; letter-spacing: -0.01em; }
+.post-header .post-title .font-weight-bold { font-weight: 600 !important; }
+.post-header .post-description-sub { font-size: 1.3rem; color: var(--global-text-color); margin-top: 0.15rem; font-weight: 300; }
+.hero-meta { font-size: 0.88rem; color: var(--global-text-color-light); letter-spacing: 0.02em; margin: 0.35rem 0 0; }
+h2.section { font-size: 1.9rem; font-weight: 400; margin-top: 3rem; }
+.chapters h3 { font-size: 1.5rem; font-weight: 500; }
+.profile img { border-radius: 50%; box-shadow: 0 0 0 6px #fff, 0 0 0 7px var(--global-divider-color); }
+.profile { width: 28%; }
+.with-map { display: grid; grid-template-columns: 1fr 150px; gap: 28px; align-items: center; }
+.country { width: 150px; height: auto; }
+.country path { fill: rgba(15,118,110,.10); stroke: var(--global-theme-color); stroke-width: 1.4; stroke-linejoin: round; }
+@media (max-width: 760px) { .with-map { grid-template-columns: 1fr; } .country { width: 110px; } }
+/* TEDx poster */
+.tedx-poster { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 24px; color: #fff; text-decoration: none;
+  background: linear-gradient(100deg, #0b1f1e 0%, #0b1f1e 45%, rgba(11,31,30,.55) 70%, rgba(11,31,30,.2) 100%); overflow: hidden; }
+.tedx-poster:hover { text-decoration: none; color: #fff; }
+.tedx-poster::before { z-index: 2; }
+.tedx-face { position: absolute; right: 0; top: 0; height: 100%; width: 55%; object-fit: cover; z-index: 0; opacity: .9;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%); mask-image: linear-gradient(to right, transparent 0%, #000 45%); }
+.tedx-play, .tedx-title { z-index: 2; }
+.tedx-play { left: 24px; top: auto; bottom: 92px; transform: none; width: 64px; height: 64px; background: #e62b1e; color: #fff; font-size: 22px; }
+.tedx-poster:hover .tedx-play { transform: scale(1.08); }
+.tedx-title { position: relative; font-size: 1.6rem; max-width: 55%; }
+.tedx-title small { font-family: "Inter", sans-serif; }
+.tedx-frame { background: #0b1f1e; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+/* project cards */
+.project-card { border: 1px solid var(--global-divider-color) !important; border-radius: 10px !important; overflow: hidden;
+  transition: transform .15s, box-shadow .15s; box-shadow: none !important; }
+.project-card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(0,0,0,.08) !important; }
+.project-card .card-img-top { aspect-ratio: 4/3; object-fit: cover; }
+.project-card .card-title { font-size: 1.15rem; font-weight: 500; }
+/* footer */
+.site-footer { border-top: 1px solid var(--global-divider-color); margin-top: 4rem; padding: 28px 0 36px; font-size: 0.9rem; }
+.foot-wrap { max-width: 900px; margin: 0 auto; padding: 0 15px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; }
+.foot-name { font-size: 1.1rem; }
+.foot-name b { font-weight: 600; }
+.foot-links { display: flex; gap: 22px; }
+.foot-links a { color: var(--global-text-color); }
+.foot-links a:hover { color: var(--global-theme-color); }
+.foot-copy { color: var(--global-text-color-light); font-size: 0.82rem; }
+.tedx-play { top: 42%; bottom: auto; transform: translateY(-50%); }
+.tedx-poster:hover .tedx-play { transform: translateY(-50%) scale(1.08); }
+.hero-meta { margin-bottom: 1.4rem; }

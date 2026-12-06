@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>Naya Adla</title>
   <meta name="description" content="Naya Adla: data science and AI research at Stetson University.">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
-  <link rel="stylesheet" href="assets/folio.css?v=21">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/folio.css?v=23">
 </head>
 <body class="fixed-top-nav sticky-bottom-footer">
 <header>
@@ -32,6 +32,7 @@
     <header class="post-header">
       <h1 class="post-title"><span class="font-weight-bold">Naya</span> Adla</h1>
       <p class="post-description-sub">I use data to notice what people need.</p>
+      <p class="hero-meta">Stetson University ’26 · Applied Mathematics &amp; Digital Arts · Washington, DC</p>
     </header>
 
     <article class="about-text clearfix">
@@ -53,12 +54,12 @@
     <div class="tedx">
       <div class="tedx-main">
         <div class="tedx-frame" id="tedx-frame">
-          <button type="button" class="tedx-poster" data-t="0" aria-label="Play the TEDx talk">
+          <a class="tedx-poster" href="https://www.youtube.com/watch?v=i0yrKNqcpv8" target="_blank" rel="noopener" aria-label="Play the TEDx talk">
+            <img class="tedx-face" src="assets/img/naya.jpg" alt="">
             <span class="tedx-play">▶</span>
             <span class="tedx-title">From Survival to Empowerment<small>Naya Adla · TEDxStetsonU</small></span>
-          </button>
+          </a>
         </div>
-        <a class="tedx-yt" id="tedx-yt" href="https://www.youtube.com/watch?v=i0yrKNqcpv8" target="_blank" rel="noopener">Video not playing? Watch on YouTube ↗</a>
       </div>
       <div class="tedx-chapters">
         <button type="button" data-t="40"><b>Conflict in Aleppo</b><em>0:40</em></button>
@@ -71,15 +72,20 @@
     <style>#tedx{scroll-margin-top:80px}</style>
     <script>
       (function () {
-        var frame = document.getElementById('tedx-frame'), yt = document.getElementById('tedx-yt');
+        var frame = document.getElementById('tedx-frame');
+        var URL = 'https://www.youtube.com/watch?v=i0yrKNqcpv8';
+        // The video plays inside the page on the live site; anywhere else (previews) it opens on YouTube.
+        var canEmbed = /github\.io$/.test(location.hostname);
         function play(t, btn) {
+          document.querySelectorAll('.tedx-chapters button').forEach(function (x) { x.classList.toggle('on', x === btn); });
+          if (!canEmbed) { window.open(URL + '&t=' + t + 's', '_blank', 'noopener'); return; }
           frame.innerHTML = '<iframe src="https://www.youtube.com/embed/i0yrKNqcpv8?rel=0&autoplay=1&playsinline=1&start=' + t +
             '" title="Naya Adla, From Survival to Empowerment, TEDxStetsonU" referrerpolicy="strict-origin-when-cross-origin"' +
             ' allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-          yt.href = 'https://www.youtube.com/watch?v=i0yrKNqcpv8&t=' + t + 's';
-          document.querySelectorAll('.tedx-chapters button').forEach(function (x) { x.classList.toggle('on', x === btn); });
         }
-        document.querySelector('.tedx-poster').addEventListener('click', function () { play(0, null); });
+        document.querySelector('.tedx-poster').addEventListener('click', function (e) {
+          if (canEmbed) { e.preventDefault(); play(0, null); }
+        });
         document.querySelectorAll('.tedx-chapters button').forEach(function (b) {
           b.addEventListener('click', function () { play(b.dataset.t, b); });
         });
@@ -89,18 +95,24 @@
 
     <h2 class="section" id="story">my story</h2>
     <div class="chapters">
-      <section>
+      <section class="with-map">
+        <div>
         <p class="kicker">01 · Syria</p>
         <h3>Where it started</h3>
         <p>I grew up in Syria. When I was eight, the war closed my schools. I learned early that safety, school and
           being understood are not things everyone gets to take for granted.</p>
+        </div>
+        <svg class="country" viewBox="0 0 160 140" role="img" aria-label="Map outline of Syria"><path d="M75.2,105.1L34.8,132.0L11.9,122.0L11.5,121.8L14.3,118.0L13.9,107.7L19.0,93.9L30.2,84.4L26.9,74.5L17.6,73.2L15.7,53.9L20.7,43.5L26.2,38.0L31.8,32.5L32.9,18.4L39.6,23.3L62.3,16.3L73.3,21.0L90.3,21.0L114.0,11.5L125.1,11.9L148.5,8.0L138.0,23.7L126.7,30.0L128.6,48.4L120.8,78.9L75.2,105.1Z"/></svg>
       </section>
 
-      <section>
+      <section class="with-map">
+        <div>
         <p class="kicker">02 · Egypt</p>
         <h3>Starting over</h3>
         <p>My family moved to Egypt, where I finished my schooling in a new place, with new people. I kept going,
           and I came to the United States to study at Stetson on a full scholarship.</p>
+        </div>
+        <svg class="country" viewBox="0 0 160 140" role="img" aria-label="Map outline of Egypt"><path d="M127.2,35.0L124.0,40.2L121.5,49.9L118.4,56.7L115.8,58.9L112.0,54.8L106.8,49.0L98.7,30.4L97.5,31.6L102.2,45.3L109.2,58.3L117.9,78.4L122.1,85.4L125.7,92.8L135.9,107.1L133.7,109.3L134.0,117.7L147.3,129.4L149.3,132.0L104.1,132.0L59.9,132.0L14.1,132.0L14.1,84.4L14.1,38.4L10.7,27.9L13.6,20.0L11.8,14.4L16.0,8.2L31.1,8.0L42.1,11.4L53.4,15.2L58.7,17.3L67.5,13.2L72.2,9.5L82.2,8.4L90.3,10.0L93.4,16.4L96.1,12.2L105.2,15.3L114.1,16.0L119.7,12.7L127.2,35.0Z"/></svg>
       </section>
 
       <section>
@@ -191,16 +203,15 @@
       </tr>
     </table>
 
-    <div class="link-row">
-      <a href="assets/Naya_Adla_CV.pdf" download="Naya_Adla_CV.pdf">download cv</a>
-      <a href="mailto:nadla@stetson.edu">email</a>
-      <a href="https://www.linkedin.com/in/naya-adleh/">linkedin</a>
-    </div>
   </div>
 </div>
 
-<footer class="sticky-bottom mt-5" role="contentinfo">
-  <div class="container">© Copyright 2026 Naya Adla.</div>
+<footer class="site-footer">
+  <div class="foot-wrap">
+    <div class="foot-name"><b>Naya</b> Adla</div>
+    <div class="foot-links"><a href="mailto:nadla@stetson.edu">email</a><a href="https://www.linkedin.com/in/naya-adleh/">linkedin</a><a href="assets/Naya_Adla_CV.pdf" target="_blank" rel="noopener">cv</a></div>
+    <div class="foot-copy">© 2026 Naya Adla</div>
+  </div>
 </footer>
 
 <script>
