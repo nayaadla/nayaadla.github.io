@@ -355,3 +355,6 @@ h2::after { content: ""; display: block; width: 32px; height: 3px; background: #
 h2::after { display: none !important; content: none !important; }
 .result { border-left-color: #6b4fc8 !important; background: #f1edfb !important; }
 .facts div span { color: #2f6fae; }
+/* one palette */
+.result { border-left-color: #0f766e !important; background: #e6f3f1 !important; }
+.facts div span { color: #0d9488; }
