@@ -471,3 +471,4 @@ h2.section::after, a[id] > h2.category::before { display: none !important; conte
 .chapters .cards a, .project-card, .card-listen { border-radius: 6px !important; }
 .tedx-frame { box-shadow: none; border-radius: 6px; }
 .chapters section:last-child { border-radius: 6px; }
+.experience tr:nth-child(n) .org { color: #0d9488 !important; }
