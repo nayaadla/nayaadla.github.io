@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://nayaadla.github.io/assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&display=swap">
-  <link rel="stylesheet" href="assets/folio.css?v=39">
+  <link rel="stylesheet" href="assets/folio.css?v=40">
 </head>
 <body class="fixed-top-nav sticky-bottom-footer">
 <header>
@@ -69,11 +69,11 @@
         </div>
       </div>
       <div class="tedx-chapters">
-        <button type="button" data-t="40"><b>Conflict in Aleppo</b><em>0:40</em></button>
-        <button type="button" data-t="93"><b>Life in Egypt</b><em>1:33</em></button>
-        <button type="button" data-t="335"><b>Overcoming rejection</b><em>5:35</em></button>
-        <button type="button" data-t="613"><b>Growth at Stetson</b><em>10:13</em></button>
-        <button type="button" data-t="765"><b>From survival to empowerment</b><em>12:45</em></button>
+        <a href="https://www.youtube.com/watch?v=i0yrKNqcpv8&amp;t=40s" target="_blank" rel="noopener" data-t="40"><b>Conflict in Aleppo</b><em>0:40</em></a>
+        <a href="https://www.youtube.com/watch?v=i0yrKNqcpv8&amp;t=93s" target="_blank" rel="noopener" data-t="93"><b>Life in Egypt</b><em>1:33</em></a>
+        <a href="https://www.youtube.com/watch?v=i0yrKNqcpv8&amp;t=335s" target="_blank" rel="noopener" data-t="335"><b>Overcoming rejection</b><em>5:35</em></a>
+        <a href="https://www.youtube.com/watch?v=i0yrKNqcpv8&amp;t=613s" target="_blank" rel="noopener" data-t="613"><b>Growth at Stetson</b><em>10:13</em></a>
+        <a href="https://www.youtube.com/watch?v=i0yrKNqcpv8&amp;t=765s" target="_blank" rel="noopener" data-t="765"><b>From survival to empowerment</b><em>12:45</em></a>
       </div>
     </div>
     <style>#tedx{scroll-margin-top:80px}</style>
@@ -84,8 +84,7 @@
         // The video plays inside the page on the live site; anywhere else (previews) it opens on YouTube.
         var canEmbed = /github\.io$/.test(location.hostname);
         function play(t, btn) {
-          document.querySelectorAll('.tedx-chapters button').forEach(function (x) { x.classList.toggle('on', x === btn); });
-          if (!canEmbed) { window.open(URL + '&t=' + t + 's', '_blank', 'noopener'); return; }
+          document.querySelectorAll('.tedx-chapters a').forEach(function (x) { x.classList.toggle('on', x === btn); });
           frame.innerHTML = '<iframe src="https://www.youtube.com/embed/i0yrKNqcpv8?rel=0&autoplay=1&playsinline=1&start=' + t +
             '" title="Naya Adla, From Survival to Empowerment, TEDxStetsonU" referrerpolicy="strict-origin-when-cross-origin"' +
             ' allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
@@ -93,8 +92,8 @@
         document.querySelector('.tedx-poster').addEventListener('click', function (e) {
           if (canEmbed) { e.preventDefault(); play(0, null); }
         });
-        document.querySelectorAll('.tedx-chapters button').forEach(function (b) {
-          b.addEventListener('click', function () { play(b.dataset.t, b); });
+        document.querySelectorAll('.tedx-chapters a').forEach(function (b) {
+          b.addEventListener('click', function (e) { if (!canEmbed) return; e.preventDefault(); play(b.dataset.t, b); });
         });
       })();
     </script>

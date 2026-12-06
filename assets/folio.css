@@ -472,3 +472,8 @@ h2.section::after, a[id] > h2.category::before { display: none !important; conte
 .tedx-frame { box-shadow: none; border-radius: 6px; }
 .chapters section:last-child { border-radius: 6px; }
 .experience tr:nth-child(n) .org { color: #0d9488 !important; }
+.tedx-chapters a { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; width: 100%;
+  border-left: 3px solid var(--global-divider-color); padding: 9px 12px; font-size: 0.92rem; color: var(--global-text-color); }
+.tedx-chapters a b { font-weight: 400; }
+.tedx-chapters a em { font-style: normal; color: var(--global-text-color-light); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.tedx-chapters a:hover, .tedx-chapters a.on { border-left-color: var(--global-theme-color); background: rgba(0,0,0,.03); color: var(--global-theme-color); text-decoration: none; }
