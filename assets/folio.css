@@ -298,3 +298,24 @@ h2.section { font-size: 1.9rem; font-weight: 400; margin-top: 3rem; }
 .tedx-play { position: static; transform: none; width: 72px; height: 72px; margin-bottom: 18px; }
 .tedx-poster:hover .tedx-play { transform: scale(1.08); }
 .tedx-title { max-width: 80%; font-size: 1.8rem; }
+/* mini spectrogram on about page */
+.listen { margin: 1rem 0 1.2rem; padding: 16px 18px 12px; border-radius: 10px; background: #0b1f1e; color: #e8f1f0; }
+.listen-cap { margin: 0 0 10px; font-size: 0.95rem; }
+.listen-row { display: flex; gap: 14px; align-items: center; }
+.listen-btn { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #2dd4bf; color: #0b1f1e;
+  font-size: 18px; cursor: pointer; transition: transform .15s; padding-left: 3px; }
+.listen.on .listen-btn { padding-left: 0; font-size: 14px; }
+.listen-btn:hover { transform: scale(1.07); }
+.listen-plot { position: relative; flex: 1; border-radius: 6px; overflow: hidden; cursor: pointer; line-height: 0; }
+.listen-plot img { width: 100%; height: 96px; object-fit: cover; display: block; }
+.listen-band { position: absolute; left: 0; right: 0; top: 68.75%; height: 18.75%; border-top: 1.5px dashed #2dd4bf;
+  border-bottom: 1.5px dashed #2dd4bf; background: rgba(45,212,191,.10); }
+.listen-band em { position: absolute; right: 6px; top: -18px; font-size: 11px; line-height: 1; font-style: normal; color: #2dd4bf;
+  background: rgba(11,31,30,.85); padding: 3px 6px; border-radius: 4px; }
+.listen-head { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: #fff; box-shadow: 0 0 8px #fff; }
+.listen-foot { margin: 8px 0 0 62px; font-size: 0.8rem; color: #9fbfbc; }
+.listen-foot a { color: #2dd4bf; white-space: nowrap; }
+.listen-time { font-variant-numeric: tabular-nums; color: #e8f1f0; }
+@media (max-width: 760px) { .listen-foot { margin-left: 0; } .listen-plot img { height: 80px; } }
+.listen-plot img { object-fit: fill; height: 110px; }
+@media (max-width: 760px) { .listen-plot img { height: 90px; } }

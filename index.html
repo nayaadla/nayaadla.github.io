@@ -6,7 +6,7 @@
   <title>Naya Adla</title>
   <meta name="description" content="Naya Adla: data science and AI research at Stetson University.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&display=swap">
-  <link rel="stylesheet" href="assets/folio.css?v=24">
+  <link rel="stylesheet" href="assets/folio.css?v=25">
 </head>
 <body class="fixed-top-nav sticky-bottom-footer">
 <header>
@@ -32,7 +32,7 @@
     <header class="post-header">
       <h1 class="post-title"><span class="font-weight-bold">Naya</span> Adla</h1>
       <p class="post-description-sub">I use data to notice what people need.</p>
-      <p class="hero-meta">Stetson University ’26 · Applied Mathematics &amp; Digital Arts · Washington, DC</p>
+      <p class="hero-meta">Stetson University ’26 · Applied Mathematics &amp; Digital Arts · DeLand, Florida</p>
     </header>
 
     <article class="about-text clearfix">
@@ -132,6 +132,20 @@
         <h3>Asking questions with data</h3>
         <p>I started with my own language and region, then followed my questions into a Florida lagoon and my college
           town's police department.</p>
+        <div class="listen" id="listen">
+          <p class="listen-cap">Press play: this is what my toadfish detector listens for.</p>
+          <div class="listen-row">
+            <button type="button" class="listen-btn" aria-label="Play lagoon recording">▶</button>
+            <div class="listen-plot" role="button" tabindex="0" aria-label="Spectrogram of 30 seconds of lagoon audio. Click to jump to a moment.">
+              <img src="assets/img/spec-eldora.png" alt="Spectrogram of 30 seconds of underwater lagoon audio">
+              <div class="listen-band"><em>toadfish calls live here</em></div>
+              <div class="listen-head"></div>
+            </div>
+          </div>
+          <p class="listen-foot"><span class="listen-time">0:00 / 0:30</span> · 30 seconds from a Florida lagoon. Low sounds at the bottom, brighter means louder.
+            <a href="projects/toadfish.html">How I built the detector →</a></p>
+          <audio preload="none" src="assets/audio/eldora-30s.mp3"></audio>
+        </div>
         <div class="cards">
           <a href="projects/hate-speech.html"><img src="assets/img/hs-poster-2.jpg" alt=""><b>Hate speech in Arabic tweets</b></a>
           <a href="projects/toadfish.html"><img src="assets/img/field-dock.jpg" alt=""><b>Listening for toadfish</b></a>
@@ -162,6 +176,24 @@
     </div>
 
 
+
+    <script>
+      (function () {
+        var w = document.getElementById('listen'); if (!w) return;
+        var a = w.querySelector('audio'), btn = w.querySelector('.listen-btn'), plot = w.querySelector('.listen-plot'),
+            head = w.querySelector('.listen-head'), tl = w.querySelector('.listen-time'), dur = 30, raf;
+        function fmt(t) { t = Math.floor(t); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+        function draw() { var t = Math.min(a.currentTime || 0, dur); head.style.left = (t / dur * 100) + '%';
+          tl.textContent = fmt(t) + ' / 0:30'; if (!a.paused) raf = requestAnimationFrame(draw); }
+        btn.addEventListener('click', function () { if (a.paused) a.play().catch(function () {}); else a.pause(); });
+        a.addEventListener('play', function () { btn.textContent = '❚❚'; w.classList.add('on'); cancelAnimationFrame(raf); draw(); });
+        a.addEventListener('pause', function () { btn.textContent = '▶'; w.classList.remove('on'); cancelAnimationFrame(raf); draw(); });
+        a.addEventListener('ended', function () { btn.textContent = '▶'; w.classList.remove('on'); });
+        function seek(f) { var go = function () { a.currentTime = f * dur; draw(); };
+          if (a.readyState < 1) { a.preload = 'auto'; a.addEventListener('loadedmetadata', go, { once: true }); a.load(); } else go(); }
+        plot.addEventListener('click', function (e) { var r = plot.getBoundingClientRect(); seek((e.clientX - r.left) / r.width); });
+      })();
+    </script>
 
     <h2 class="section">experience</h2>
     <table class="experience">
