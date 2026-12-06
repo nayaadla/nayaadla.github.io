@@ -380,3 +380,10 @@ h1, h2, h3 { color: #1d3557; }
 .site-footer .foot-links a { color: #1c1c1d !important; }
 .site-footer .foot-links a:hover { color: #0f766e !important; }
 .site-footer .foot-copy { color: #5f7d79; }
+/* facts: plain lines instead of a labeled box */
+.facts { display: block !important; background: none !important; border: 0 !important; border-left: 3px solid #d4ebe7 !important;
+  border-radius: 0 !important; padding: 2px 0 2px 16px !important; margin: 18px 0 8px !important; font-size: 15.5px; line-height: 1.7; }
+.facts div { display: block; }
+.facts div span { display: inline !important; text-transform: none !important; letter-spacing: 0 !important; font-size: inherit !important;
+  color: var(--text) !important; font-weight: 600; }
+.facts div span::after { content: ": "; }
