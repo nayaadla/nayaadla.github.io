@@ -6,7 +6,7 @@
   <title>Naya Adla</title>
   <meta name="description" content="Naya Adla: data science and AI research at Stetson University.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&display=swap">
-  <link rel="stylesheet" href="assets/folio.css?v=30">
+  <link rel="stylesheet" href="assets/folio.css?v=31">
 </head>
 <body class="fixed-top-nav sticky-bottom-footer">
 <header>
@@ -135,18 +135,7 @@
           town's police department.</p>
         <div class="cards cards-all">
           <a href="projects/hate-speech.html"><img src="assets/img/hs-poster-2.jpg" alt=""><b>Hate speech in Arabic tweets</b><small>NLP · Bayesian modeling</small></a>
-          <div class="card-listen" id="listen">
-            <div class="cl-media">
-              <a href="projects/toadfish.html" class="cl-top"><img src="assets/img/field-dock.jpg" alt=""></a>
-              <div class="listen-plot" role="button" tabindex="0" aria-label="Play 30 seconds of lagoon audio">
-                <img src="assets/img/spec-eldora.png" alt="">
-                <div class="listen-head"></div>
-                <span class="listen-btn" aria-hidden="true">▶</span><span class="listen-hint">hear the lagoon</span>
-              </div>
-            </div>
-            <a href="projects/toadfish.html"><b>Listening for toadfish</b><small>audio signal processing · senior thesis</small></a>
-            <audio preload="none" src="assets/audio/eldora-30s.mp3"></audio>
-          </div>
+          <a href="projects/toadfish.html#challenge" class="has-badge"><img src="assets/img/field-dock.jpg" alt=""><span class="badge">🎧 can you hear the fish?</span><b>Listening for toadfish</b><small>audio signal processing · senior thesis</small></a>
           <a href="projects/police-staffing.html"><img src="assets/img/police-presentation.jpg" alt=""><b>Police staffing for DeLand</b><small>agent-based simulation · forecasting</small></a>
           <a href="projects/eye-tracking.html"><img src="assets/img/eye-tracking-papers.jpg?v=2" alt="" class="contain"><b>Eye tracking and AI</b><small>systematic review · Colby College</small></a>
           <a href="projects/bonner-data.html"><img src="assets/img/bonner-gathering.jpg" alt=""><b>Bonner alumni data</b><small>34,000 records · data management</small></a>
@@ -187,20 +176,6 @@
 
 
 
-    <script>
-      (function () {
-        var w = document.getElementById('listen'); if (!w) return;
-        var a = w.querySelector('audio'), plot = w.querySelector('.listen-plot'), btn = w.querySelector('.listen-btn'),
-            head = w.querySelector('.listen-head'), raf;
-        function draw() { head.style.left = (Math.min(a.currentTime || 0, 30) / 30 * 100) + '%'; if (!a.paused) raf = requestAnimationFrame(draw); }
-        function toggle() { if (a.paused) a.play().catch(function () {}); else a.pause(); }
-        plot.addEventListener('click', toggle);
-        plot.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
-        a.addEventListener('play', function () { btn.textContent = '❚❚'; w.classList.add('on'); cancelAnimationFrame(raf); draw(); });
-        a.addEventListener('pause', function () { btn.textContent = '▶'; w.classList.remove('on'); cancelAnimationFrame(raf); });
-        a.addEventListener('ended', function () { btn.textContent = '▶'; w.classList.remove('on'); head.style.left = '0'; });
-      })();
-    </script>
 
     <h2 class="section">experience</h2>
     <table class="experience">

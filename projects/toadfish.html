@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Listening for Toadfish · Naya Adla</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&display=swap">
-  <link rel="stylesheet" href="../assets/style.css?v=15">
+  <link rel="stylesheet" href="../assets/style.css?v=16">
 </head>
 <body>
 <nav>
@@ -72,7 +72,49 @@
       <figcaption>Two HydroMoth recorders in Mosquito Lagoon, Florida (Canaveral National Seashore) collected 2,400 five-minute clips in 2022.</figcaption>
     </figure>
 
-    <h2>Listen and watch</h2>
+    <h2 id="challenge">Can you hear the fish?</h2>
+    <p>Before I trusted a computer to count toadfish calls, I counted them by ear. Try it yourself: listen to 30 seconds
+      from each site and count the low, foghorn-like hums. Use headphones if you can.</p>
+    <div class="challenge">
+        <div class="ch-card" data-answer="9">
+          <div class="ch-head"><b>Clip 1 · Eldora</b><span>Sep 26, 2022</span></div>
+          <div class="ch-player">
+            <button type="button" class="ch-play" aria-label="Play clip 1">▶</button>
+            <div class="ch-bar"><div class="ch-fill"></div></div>
+            <span class="ch-time">0:30</span>
+          </div>
+          <div class="ch-guess">
+            <span>How many calls?</span>
+            <button type="button" class="ch-step" data-d="-1" aria-label="fewer">−</button>
+            <output class="ch-n">0</output>
+            <button type="button" class="ch-step" data-d="1" aria-label="more">+</button>
+            <button type="button" class="ch-check">Check</button>
+          </div>
+          <p class="ch-msg" aria-live="polite"></p>
+          <audio preload="none" src="../assets/audio/eldora-30s.mp3"></audio>
+        </div>
+        <div class="ch-card" data-answer="2">
+          <div class="ch-head"><b>Clip 2 · Visitor Center</b><span>Sep 28, 2022</span></div>
+          <div class="ch-player">
+            <button type="button" class="ch-play" aria-label="Play clip 2">▶</button>
+            <div class="ch-bar"><div class="ch-fill"></div></div>
+            <span class="ch-time">0:30</span>
+          </div>
+          <div class="ch-guess">
+            <span>How many calls?</span>
+            <button type="button" class="ch-step" data-d="-1" aria-label="fewer">−</button>
+            <output class="ch-n">0</output>
+            <button type="button" class="ch-step" data-d="1" aria-label="more">+</button>
+            <button type="button" class="ch-check">Check</button>
+          </div>
+          <p class="ch-msg" aria-live="polite"></p>
+          <audio preload="none" src="../assets/audio/visitor-center-30s.mp3"></audio>
+        </div>
+    </div>
+    <p class="ch-after">Hard, right? That's why automated detection matters, and why it matters to know when to trust it.
+      The spectrograms below show exactly where each call is.</p>
+
+    <h2>See what you heard</h2>
     <div class="widget">
       <h3>Live spectrogram</h3>
       <p class="hint">Press play and follow the line. A spectrogram shows sound over time: low pitches at the bottom,
@@ -182,6 +224,37 @@
     });
   });
 }
+</script>
+<script>
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.ch-card'));
+  function fmt(t) { t = Math.max(0, Math.ceil(t)); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+  cards.forEach(function (c) {
+    var a = c.querySelector('audio'), play = c.querySelector('.ch-play'), fill = c.querySelector('.ch-fill'),
+        tm = c.querySelector('.ch-time'), out = c.querySelector('.ch-n'), msg = c.querySelector('.ch-msg'),
+        ans = +c.dataset.answer, n = 0, tries = 0, raf;
+    function draw() { var t = Math.min(a.currentTime || 0, 30); fill.style.width = (t / 30 * 100) + '%'; tm.textContent = fmt(30 - t);
+      if (!a.paused) raf = requestAnimationFrame(draw); }
+    play.addEventListener('click', function () {
+      if (a.paused) { cards.forEach(function (o) { var oa = o.querySelector('audio'); if (oa !== a && !oa.paused) oa.pause(); }); a.play().catch(function () {}); }
+      else a.pause();
+    });
+    a.addEventListener('play', function () { play.textContent = '❚❚'; cancelAnimationFrame(raf); draw(); });
+    a.addEventListener('pause', function () { play.textContent = '▶'; cancelAnimationFrame(raf); draw(); });
+    a.addEventListener('timeupdate', function () { if (a.currentTime >= 30) { a.pause(); a.currentTime = 0; draw(); } });
+    a.addEventListener('ended', function () { play.textContent = '▶'; a.currentTime = 0; draw(); });
+    c.querySelectorAll('.ch-step').forEach(function (b) {
+      b.addEventListener('click', function () { n = Math.max(0, Math.min(30, n + +b.dataset.d)); out.textContent = n; });
+    });
+    c.querySelector('.ch-check').addEventListener('click', function () {
+      tries++;
+      c.classList.remove('ok', 'no');
+      if (n === ans) { c.classList.add('ok'); msg.textContent = 'Yes! There are ' + ans + ' calls in this clip. You have a good ear.'; }
+      else if (tries >= 3) { c.classList.add('no'); msg.textContent = 'There are ' + ans + ' calls. Most people miss some, which is exactly why I built a detector.'; }
+      else { c.classList.add('no'); msg.textContent = 'Not quite. Listen again: there are ' + (n < ans ? 'more' : 'fewer') + ' than ' + n + '.'; }
+    });
+  });
+})();
 </script>
 </body>
 </html>

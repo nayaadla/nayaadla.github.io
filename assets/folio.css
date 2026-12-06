@@ -369,3 +369,7 @@ h2.section { font-size: 1.9rem; font-weight: 400; margin-top: 3rem; }
 .cl-media { position: relative; line-height: 0; }
 .cl-media .listen-plot { position: absolute; left: 8px; right: 8px; bottom: 8px; border-radius: 6px; overflow: hidden;
   box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.chapters .cards a.has-badge { position: relative; }
+.has-badge .badge { position: absolute; left: 10px; top: 10px; background: rgba(11,31,30,.88); color: #fff; font-size: 11.5px;
+  padding: 5px 10px; border-radius: 999px; letter-spacing: .02em; font-weight: 500; }
+.has-badge:hover .badge { background: var(--global-theme-color); }
