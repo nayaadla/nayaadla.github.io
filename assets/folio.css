@@ -476,3 +476,9 @@ h2.section::after, a[id] > h2.category::before { display: none !important; conte
 .tedx-chapters a b { font-weight: 400; }
 .tedx-chapters a em { font-style: normal; color: var(--global-text-color-light); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
 .tedx-chapters a:hover, .tedx-chapters a.on { border-left-color: var(--global-theme-color); background: rgba(0,0,0,.03); color: var(--global-theme-color); text-decoration: none; }
+/* footer matches top bar */
+.site-footer { background: #e6f3f1 !important; color: var(--global-text-color); border-top: 1px solid #d4ebe7; }
+.site-footer .foot-name { color: var(--navy); }
+.site-footer .foot-links a { color: var(--global-text-color) !important; }
+.site-footer .foot-links a:hover { color: var(--teal) !important; }
+.site-footer .foot-copy { color: var(--global-text-color-light); }

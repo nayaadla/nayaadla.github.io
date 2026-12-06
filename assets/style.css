@@ -375,3 +375,8 @@ h1, h2, h3 { color: #1d3557; }
 #hs-map .c.sel { filter: brightness(1.04); }
 .chips button.on { border-color: #0f766e; background: #e6f3f1; font-weight: 500; }
 .chips button:hover { border-color: #0f766e; }
+.site-footer { background: #e6f3f1 !important; color: #1c1c1d; border-top: 1px solid #d4ebe7; }
+.site-footer .foot-name { color: #1d3557; }
+.site-footer .foot-links a { color: #1c1c1d !important; }
+.site-footer .foot-links a:hover { color: #0f766e !important; }
+.site-footer .foot-copy { color: #5f7d79; }
