@@ -6,7 +6,7 @@
   <title>Naya Adla</title>
   <meta name="description" content="Naya Adla: data science and AI research at Stetson University.">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
-  <link rel="stylesheet" href="assets/folio.css?v=18">
+  <link rel="stylesheet" href="assets/folio.css?v=19">
 </head>
 <body class="fixed-top-nav sticky-bottom-footer">
 <header>
@@ -40,26 +40,112 @@
              onerror="this.outerHTML='<div class=&quot;photo-fallback&quot;>NA</div>'">
       </div>
 
-      <p>I grew up in Syria. When I was eight, war closed my schools and my family moved to Egypt. Years later, I came
-        to the United States to study at <a href="https://www.stetson.edu">Stetson University</a> on a full scholarship.
-        I'm a first-generation college student, and this December I'm finishing a double major in Applied Mathematics
-        (Data Science) and Digital Arts.</p>
-
-      <p>Most of what I've learned came from working with people. As a Bonner Scholar, I tutored math at the
-        <a href="projects.html#community">Chisholm Community Center</a>, where I built dashboards to see where students
-        were getting stuck. As a Bonner Student Coordinator, I mentored 65 scholars and kept the program running when
-        our staff left mid-semester. I worked with Stetson's chapel and dining hall to bring the first halal meal options
-        to campus, and I served in leadership roles with the Muslim Student Association and MENAA. I shared my story in
-        a TEDx talk, <a href="#tedx"><i>From Survival to Empowerment</i></a> (watch it below).</p>
-
-      <p>My research follows the same idea of using data to notice what people need. I've studied hate speech in
-        Arabic tweets, automated fish call detection in a Florida lagoon, and police staffing for my college town.
-        You can see what I built on my <a href="projects.html">projects</a> page. Right now I'm a Research Associate
-        at Jubilee USA Network in Washington, DC.</p>
-
-      <p>Next, I want to build AI that helps people understand each other and gives students like me a fairer chance
-        to learn.</p>
+      <p>I'm a data scientist and a first-generation college student. This December I'm finishing a double major in
+        Applied Mathematics (Data Science) and Digital Arts at <a href="https://www.stetson.edu">Stetson University</a>.</p>
+      <p>My path here went through Syria, Egypt, DeLand, Florida, and Washington, DC. Each one shaped
+        the questions I ask with data. Here is that story, with the work that came out of it.</p>
+      <p class="story-cta"><a href="#story">Read my story ↓</a> &nbsp;·&nbsp; <a href="projects.html">See my projects →</a></p>
     </article>
+
+    <h2 class="section" id="story">my story</h2>
+    <nav class="route" aria-label="Story chapters">
+      <a href="#ch-syria"><span>1</span>Syria</a>
+      <a href="#ch-egypt"><span>2</span>Egypt</a>
+      <a href="#ch-deland"><span>3</span>DeLand</a>
+      <a href="#ch-research"><span>4</span>Research</a>
+      <a href="#ch-dc"><span>5</span>Washington, DC</a>
+      <a href="#ch-next"><span>6</span>Next</a>
+    </nav>
+
+    <ol class="story">
+      <li id="ch-syria">
+        <div class="where">Syria<small>childhood</small></div>
+        <div class="what">
+          <h3>Where it started</h3>
+          <p>I grew up in Syria. When I was eight, the war closed my schools. I learned early that safety, school and
+            being understood are things not everyone gets to take for granted.</p>
+          <button type="button" class="tedx-jump" data-t="40">▶ Conflict in Aleppo <em>in my TEDx talk</em></button>
+        </div>
+      </li>
+
+      <li id="ch-egypt">
+        <div class="where">Egypt<small>growing up</small></div>
+        <div class="what">
+          <h3>Starting over</h3>
+          <p>My family moved to Egypt, and I continued my education there. It meant a new place, new people and a
+            lot of doors that didn't open the first time. I kept going, and I came to the United States to study at
+            Stetson on a full scholarship.</p>
+          <button type="button" class="tedx-jump" data-t="93">▶ Life in Egypt <em>in my TEDx talk</em></button>
+          <button type="button" class="tedx-jump" data-t="335">▶ Overcoming rejection <em>in my TEDx talk</em></button>
+        </div>
+      </li>
+
+      <li id="ch-deland">
+        <div class="where">DeLand, FL<small>college</small></div>
+        <div class="what">
+          <h3>Learning by working with people</h3>
+          <p>Most of what I learned in college came from people. As a Bonner Scholar, I tutored math at the
+            <a href="projects/chisholm.html">Chisholm Community Center</a>, where I built dashboards to see where
+            students were getting stuck, and I tutored kids from the Boys &amp; Girls Club. As a Bonner Student
+            Coordinator, I mentored 65 scholars and kept the program running when our staff left mid-semester. I led
+            tours at the Gillespie Museum, worked with the chapel and dining hall to bring the first halal meals to
+            campus, and served in leadership roles with the Muslim Student Association and MENAA.</p>
+          <div class="pics">
+            <figure><img src="assets/img/stetson-visit.jpg?v=2" alt="Naya with kids from the Boys and Girls Club at the Stetson fountain">
+              <figcaption>With kids from the Boys &amp; Girls Club: after tutoring them in math, I showed them around the campus where I study.</figcaption></figure>
+            <figure><img src="assets/img/museum-tour.jpg?v=2" alt="A school group on a tour at the Gillespie Museum">
+              <figcaption>A school group tour at the Gillespie Museum, where I worked as a guide and wrote the weekly newsletter.</figcaption></figure>
+          </div>
+          <button type="button" class="tedx-jump" data-t="613">▶ Growth at Stetson <em>in my TEDx talk</em></button>
+        </div>
+      </li>
+
+      <li id="ch-research">
+        <div class="where">DeLand, FL<small>research</small></div>
+        <div class="what">
+          <h3>Asking questions with data</h3>
+          <p>My research grew out of the same habit: noticing what people need, then using data to look closer.
+            I started with my own language and region, then followed questions into a Florida lagoon and my college
+            town's police department.</p>
+          <div class="cards">
+            <a href="projects/hate-speech.html"><img src="assets/img/hs-poster-2.jpg" alt="">
+              <b>Hate speech in Arabic tweets</b><span>How it changes across the Arab world, and what keyword tools get wrong.</span></a>
+            <a href="projects/toadfish.html"><img src="assets/img/field-dock.jpg" alt="">
+              <b>Listening for toadfish</b><span>Can a recording's sound quality tell us if a call detector will be right? My senior thesis.</span></a>
+            <a href="projects/police-staffing.html"><img src="assets/img/police-presentation.jpg" alt="">
+              <b>Police staffing for DeLand</b><span>A model built from 140,000 real calls, presented to the police department.</span></a>
+          </div>
+        </div>
+      </li>
+
+      <li id="ch-dc">
+        <div class="where">Washington, DC<small>and beyond, 2025 – now</small></div>
+        <div class="what">
+          <h3>Taking it further</h3>
+          <p>As a National Bonner Intern, I worked with campus directors to verify data on 34,000 Bonner alumni and
+            moved it into one shared system. I presented my hate speech research at the Joint Mathematics Meetings
+            in Washington, DC, joined a research team at Colby College reviewing how eye tracking and AI are used in
+            software engineering, and this fall I'm a Research Associate at Jubilee USA Network.</p>
+          <div class="pics">
+            <figure><img src="assets/img/bonner-gathering.jpg" alt="A room full of Bonner Scholars at a network gathering">
+              <figcaption>Bonner Scholars from across the network.</figcaption></figure>
+            <figure><img src="assets/img/hs-poster-1.jpg" alt="Naya in front of her research poster">
+              <figcaption>Sharing my hate speech research.</figcaption></figure>
+          </div>
+          <p class="more"><a href="projects/bonner-data.html">Bonner data project →</a> &nbsp; <a href="projects/eye-tracking.html">Eye-tracking research →</a></p>
+        </div>
+      </li>
+
+      <li id="ch-next">
+        <div class="where">Next</div>
+        <div class="what">
+          <h3>What I want to build</h3>
+          <p>I want to build AI that helps people understand each other and gives students like me a fairer chance to
+            learn, tools that are tested with the people they're meant to serve.</p>
+          <button type="button" class="tedx-jump" data-t="765">▶ From survival to empowerment <em>in my TEDx talk</em></button>
+        </div>
+      </li>
+    </ol>
 
     <h2 class="section" id="tedx">my TEDx talk</h2>
     <p class="tedx-sub"><i>From Survival to Empowerment</i>, TEDxStetsonU. Pick a moment to jump to it.</p>
@@ -92,6 +178,13 @@
           yt.href = 'https://www.youtube.com/watch?v=i0yrKNqcpv8&t=' + t + 's';
           document.querySelectorAll('.tedx-chapters button').forEach(function (x) { x.classList.toggle('on', x === btn); });
         }
+        document.querySelectorAll('.tedx-jump').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var btn = document.querySelector('.tedx-chapters button[data-t="' + b.dataset.t + '"]');
+            play(b.dataset.t, btn);
+            document.getElementById('tedx').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
         document.querySelector('.tedx-poster').addEventListener('click', function () { play(0, null); });
         document.querySelectorAll('.tedx-chapters button').forEach(function (b) {
           b.addEventListener('click', function () { play(b.dataset.t, b); });
@@ -140,14 +233,6 @@
             homeschooling families.</p></td>
       </tr>
     </table>
-
-    <h2 class="section">outside the lab</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin:8px 0 28px">
-      <figure style="margin:0"><img src="assets/img/museum-tour.jpg?v=2" alt="A school group on a tour at the Gillespie Museum" style="width:100%;border-radius:6px">
-        <figcaption style="font-size:.85rem;color:#777;text-align:center;margin-top:6px">A school group tour at the Gillespie Museum, where I worked as a guide and wrote the weekly newsletter.</figcaption></figure>
-      <figure style="margin:0"><img src="assets/img/stetson-visit.jpg?v=2" alt="Naya with kids from the Boys and Girls Club at the Stetson fountain" style="width:100%;border-radius:6px">
-        <figcaption style="font-size:.85rem;color:#777;text-align:center;margin-top:6px">With kids from the Boys &amp; Girls Club: after tutoring them in math, I showed them around the campus where I study.</figcaption></figure>
-    </div>
 
     <div class="link-row">
       <a href="assets/Naya_Adla_CV.pdf" download="Naya_Adla_CV.pdf">download cv</a>
