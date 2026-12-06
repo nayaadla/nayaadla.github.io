@@ -293,3 +293,8 @@ h2.section { font-size: 1.9rem; font-weight: 400; margin-top: 3rem; }
 .tedx-play { top: 42%; bottom: auto; transform: translateY(-50%); }
 .tedx-poster:hover .tedx-play { transform: translateY(-50%) scale(1.08); }
 .hero-meta { margin-bottom: 1.4rem; }
+/* TEDx poster without photo */
+.tedx-poster { background: radial-gradient(circle at 78% 30%, #134e4a 0%, #0b1f1e 60%); flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.tedx-play { position: static; transform: none; width: 72px; height: 72px; margin-bottom: 18px; }
+.tedx-poster:hover .tedx-play { transform: scale(1.08); }
+.tedx-title { max-width: 80%; font-size: 1.8rem; }
