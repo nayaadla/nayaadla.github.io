@@ -23,12 +23,18 @@
     <a class="back" href="../projects.html">← all projects</a>
     <h1>Mapping Hate Speech Across the Arab World</h1>
     <p class="lede">Arabic is one of the most-used languages on social media, but most hate speech research
-      treats it as one block. I built a pipeline to see how hate speech changes from region to region.</p>
+      treats it as one block. I built a pipeline to see how hate speech changes from region to region, and then
+      looked hard at what that pipeline was really measuring.</p>
     <div class="facts">
       <div><span>Role</span>Lead researcher (SURE grant, summer 2024)</div>
       <div><span>Collaborators</span>Noureen Khalil, Tom Vogel</div>
       <div><span>Tools</span>Python, pandas, NumPy, Matplotlib, Bayesian modeling (MCMC)</div>
       <div><span>Recognition</span>SURE grant; Honorable Mention, Stetson research symposium; Harvard Arab Conference; Joint Mathematics Meetings</div>
+    </div>
+    <div class="links" style="margin-top:16px">
+      <a class="btn" href="https://github.com/nayaadla/Suregrant">Code and data</a>
+      <a class="btn" href="https://github.com/nayaadla/Suregrant/blob/main/notebooks/bayesian_negative_binomial.ipynb">Bayesian model notebook</a>
+      <a class="btn" href="https://github.com/nayaadla/Suregrant/blob/main/docs/SURE_poster.pdf">Poster</a>
     </div>
   </header>
 
@@ -46,13 +52,15 @@
 
     <h2>What I built</h2>
     <ul>
-      <li><b>A regional sorting step.</b> Working with about 33,000 Arabic tweets from the arHateDetector dataset (2019–2023), I divided
+      <li><b>A regional sorting step.</b> Working with 34,107 Arabic tweets from the <a href="https://github.com/ramzi-kh/arHateDetector">arHateDetector</a> dataset, I divided
         the region into seven sub-regions by cultural and linguistic similarity and built Arabic keyword lists of
         cities and landmarks to assign tweets to each one.</li>
       <li><b>Labels for severity and type.</b> I classified tweets into three offensiveness levels and three types
-        of hate speech: political, religious and social. This identified 1,218 offensive tweets by sub-region and 401 by type.</li>
-      <li><b>A Bayesian model.</b> I fit a negative binomial regression with MCMC to predict offensive tweet counts
-        by sub-region and severity, and checked it with posterior predictive checks.</li>
+        of hate speech: political, religious and social. A tweet counted when it had both a region keyword and an offensiveness (or type) keyword. This gave 1,218
+        keyword matches by sub-region and 401 by type.</li>
+      <li><b>A Bayesian model.</b> The counts were overdispersed, so I fit a negative binomial regression in PyMC
+        with MCMC to predict matches by sub-region and severity. I checked it with posterior predictive checks and
+        cross-checked it with a standard (frequentist) negative binomial model.</li>
       <li><b>3D and heatmap visualizations</b> to compare regions at a glance.</li>
     </ul>
 
@@ -91,19 +99,37 @@
         <div class="panel" id="hs-panel" aria-live="polite"></div>
       </div>
       <p class="disclaimer">Gray countries were not part of the study. Bahrain and Gaza are shown as dots. Counts by sub-region are predicted by the Bayesian negative binomial model; hate speech
-        types are labeled tweet counts for the three broader regions (401 tweets).</p>
+        types are keyword-match counts for the three broader regions (401 matches).</p>
     </div>
 
     <h2>What I found</h2>
     <div class="result">
-      Hate speech follows regional lines. Political hate speech peaked in North Africa, while religious hate
-      speech was highest in the Gulf. Tunisia, Morocco, Algeria and Libya had the highest predicted offensive
-      tweet counts, and Qatar and Bahrain had the fewest.
+      The clearest pattern was that less offensive language was more common than more offensive language in every
+      sub-region. Political terms made up 71% of Gulf matches, while religious terms led in the Levant (57%) and North
+      Africa (49%). The model predicted the most matches for Tunisia, Morocco, Algeria and Libya and the fewest for Qatar
+      and Bahrain, but that regional ranking did not hold up in the cross-check model.
     </div>
     <figure>
       <img src="../assets/img/hate-speech-heatmap.jpg" alt="Heatmap of predicted tweet counts by sub-region and offensiveness level">
       <figcaption>Predicted offensive tweet counts by sub-region and severity.</figcaption>
     </figure>
+
+    <h2>What the method was really measuring</h2>
+    <p>When I looked closely at the keyword lists, I found that many of the patterns came from the tool, not from the
+      people writing the tweets:</p>
+    <ul>
+      <li><b>Identity words counted as offensive.</b> Words like سوري (Syrian), لاجئ (refugee) and عرب (Arabs) were on
+        the "least offensive" list, so a tweet that just mentioned Syria or refugees could be flagged.</li>
+      <li><b>Place names that were automatically offensive.</b> الخليج العربي (the Arabian Gulf) contains عرب, so every
+        tweet about the Gulf was counted.</li>
+      <li><b>Unequal treatment of religious groups.</b> The list flagged words for Shia and Christians but not the
+        matching words for Sunni Muslims or Jews.</li>
+      <li><b>Political speech treated as hate speech.</b> Words like المقاومة (resistance) and معارضة (opposition) are
+        part of everyday political debate in the region.</li>
+      <li><b>"Region" meant topic, not location.</b> A keyword shows what a tweet is about, not where its author lives.</li>
+    </ul>
+    <p>A tool built this way would flag speech about refugees, religious minorities and political opposition, the
+      same people hate speech moderation is supposed to protect.</p>
 
     <h2>What it made me ask</h2>
     <p>Arabic changes across regions and dialects. A phrase that means one thing to a Syrian speaker can mean something
@@ -111,9 +137,9 @@
       decides what counts as hate speech, and whose language and culture the data represents.</p>
 
     <h2>What's next</h2>
-    <p>Keyword matching missed many tweets that didn't name a place, and the data leaned heavily on COVID-era
-      conversation. My next step is to replace the keyword filter with an NLP classifier, so the system can detect
-      region and type of hate speech directly from the language of a tweet.</p>
+    <p>The next step is to build on human-labeled data instead of keyword lists: match whole words, separate identity
+      terms from slurs, try Arabic language models like AraBERT and MARBERT, and check whether mistakes fall more
+      heavily on certain groups.</p>
   </div>
 </main>
 
@@ -131,9 +157,9 @@
   };
   const REGION_COLOR = { 'North Africa': '#1f5f99', 'Levant': '#2e7d32', 'Gulf': '#c0392b' };
   const TYPES = {
-    'Gulf':         { Political: 28, Religious: 135, Social: 41 },
-    'Levant':       { Political: 20, Religious: 26,  Social: 13 },
-    'North Africa': { Political: 80, Religious: 35,  Social: 23 }
+    'Gulf':         { Political: 135, Religious: 26, Social: 28 },
+    'Levant':       { Political: 41,  Religious: 80, Social: 20 },
+    'North Africa': { Political: 23,  Religious: 35, Social: 13 }
   };
   const LV = ['Least offensive', 'Moderately offensive', 'Most offensive'];
   const svg = document.getElementById('hs-map'), panel = document.getElementById('hs-panel'), chips = document.getElementById('hs-chips');
