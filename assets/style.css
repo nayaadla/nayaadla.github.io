@@ -375,4 +375,3 @@ h1, h2, h3 { color: #1d3557; }
 #hs-map .c.sel { filter: brightness(1.04); }
 .chips button.on { border-color: #0f766e; background: #e6f3f1; font-weight: 500; }
 .chips button:hover { border-color: #0f766e; }
-.facts div span { color: #0f766e !important; }
