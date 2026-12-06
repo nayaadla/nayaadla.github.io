@@ -351,3 +351,5 @@ h2.section { font-size: 1.9rem; font-weight: 400; margin-top: 3rem; }
 .next-groups .mine { font-size: 0.85rem; font-weight: 500; margin-top: 10px; }
 .next-groups > div a { padding: 0; border: 0; border-radius: 0; display: block; box-shadow: none !important; transform: none !important; }
 .next-groups > div a.mine { color: var(--global-theme-color); }
+.next-groups > div span a { display: inline; color: var(--global-theme-color); font-weight: 500; }
+.next-groups > div span { color: var(--global-text-color); font-size: 0.86rem; }
