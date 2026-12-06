@@ -365,3 +365,7 @@ h1, h2, h3 { color: #1d3557; }
 .site-footer { background: #1d3557; }
 .site-footer .foot-links a:hover { color: #f2c879; }
 .proj-nav a small { color: #b07d2b; }
+.proj-nav a { transition: none; }
+.proj-nav a:hover { transform: none; }
+.proj-nav a small { letter-spacing: 0; }
+.ch-card { border-radius: 6px; }

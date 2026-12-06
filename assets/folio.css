@@ -461,3 +461,13 @@ h2.section::after, a[id] > h2.category::before { display: none !important; conte
 .experience .role { color: var(--navy); }
 .site-footer { background: var(--navy); }
 .site-footer .foot-links a:hover { color: #f2c879; }
+/* ---- simpler, less templated (v38) ---- */
+.hero-meta { display: block; background: none; border: 0; padding: 0; border-radius: 0; color: var(--global-text-color-light); font-size: 0.95rem; letter-spacing: 0; }
+.experience .org { display: block; font-size: 0.92rem; }
+.chapters h3 { font-size: 1.45rem; margin-top: 0; }
+.chapters .cards a, .card-listen, .next-groups > div, .project-card { transition: none !important; }
+.chapters .cards a:hover, .card-listen:hover, .project-card:hover { transform: none !important; box-shadow: none !important; border-color: var(--teal) !important; }
+.next-groups > div { border-top-width: 1px !important; border-top-color: var(--global-divider-color) !important; border-radius: 6px; }
+.chapters .cards a, .project-card, .card-listen { border-radius: 6px !important; }
+.tedx-frame { box-shadow: none; border-radius: 6px; }
+.chapters section:last-child { border-radius: 6px; }

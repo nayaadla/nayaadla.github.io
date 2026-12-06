@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://nayaadla.github.io/assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&display=swap">
-  <link rel="stylesheet" href="../assets/style.css?v=21">
+  <link rel="stylesheet" href="../assets/style.css?v=22">
 </head>
 <body>
 <nav>
@@ -29,7 +29,7 @@
 
 <main class="wrap">
   <header class="page-head">
-    <a class="back" href="../projects.html">← all projects</a>
+    <a class="back" href="../projects.html">All projects</a>
     <h1>Listening for Toadfish: When Can We Trust Automated Call Detection?</h1>
     <p class="lede">Scientists study oyster toadfish by listening to hours of underwater recordings. I built a
       pipeline to test automated call detectors and find out when their counts can be trusted.</p>
@@ -84,8 +84,8 @@
           <audio preload="none" src="../assets/audio/visitor-center-30s.mp3"></audio>
         </div>
     </div>
-    <p class="ch-after">Hard, right? That's why automated detection matters, and why it matters to know when to trust it.
-      The spectrograms below show exactly where each call is.</p>
+    <p class="ch-after">Most people miss a few. That is the problem my detector is built for. The spectrograms below show where
+      each call is.</p>
 
     <h2>See what you heard</h2>
     <div class="widget">
@@ -198,8 +198,8 @@
       on the same hand-counted data, to see when learned features beat fixed thresholds in noisy water.</p>
   </div>
   <nav class="proj-nav">
-    <a href="chisholm.html"><small>← previous</small>Tutoring with Data at the Chisholm Center</a>
-    <a href="hate-speech.html" class="next"><small>next project →</small>Mapping Hate Speech Across the Arab World</a>
+    <a href="chisholm.html"><small>Previous</small>Tutoring with Data at the Chisholm Center</a>
+    <a href="hate-speech.html" class="next"><small>Next project</small>Mapping Hate Speech Across the Arab World</a>
   </nav>
 </main>
 
@@ -261,8 +261,8 @@
     c.querySelector('.ch-check').addEventListener('click', function () {
       tries++;
       c.classList.remove('ok', 'no');
-      if (n === ans) { c.classList.add('ok'); msg.textContent = 'Yes! There are ' + ans + ' calls in this clip. You have a good ear.'; }
-      else if (tries >= 3) { c.classList.add('no'); msg.textContent = 'There are ' + ans + ' calls. Most people miss some, which is exactly why I built a detector.'; }
+      if (n === ans) { c.classList.add('ok'); msg.textContent = 'Correct, there are ' + ans + ' calls in this clip.'; }
+      else if (tries >= 3) { c.classList.add('no'); msg.textContent = 'There are ' + ans + ' calls. Most people miss some.'; }
       else { c.classList.add('no'); msg.textContent = 'Not quite. Listen again: there are ' + (n < ans ? 'more' : 'fewer') + ' than ' + n + '.'; }
     });
   });
