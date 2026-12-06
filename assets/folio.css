@@ -319,3 +319,5 @@ h2.section { font-size: 1.9rem; font-weight: 400; margin-top: 3rem; }
 @media (max-width: 760px) { .listen-foot { margin-left: 0; } .listen-plot img { height: 80px; } }
 .listen-plot img { object-fit: fill; height: 110px; }
 @media (max-width: 760px) { .listen-plot img { height: 90px; } }
+.listen-foot { line-height: 1.6; }
+.listen-foot a { display: inline-block; margin: 6px 18px 0 0; font-weight: 500; }
