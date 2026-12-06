@@ -369,3 +369,9 @@ h1, h2, h3 { color: #1d3557; }
 .proj-nav a:hover { transform: none; }
 .proj-nav a small { letter-spacing: 0; }
 .ch-card { border-radius: 6px; }
+/* map: softer selection, no black outlines */
+#hs-map .c, #hs-map .c.sel, #hs-map circle.c, #hs-map:focus-within .c:focus { stroke: #fff !important; stroke-width: 1 !important; }
+#hs-map circle.c { stroke-width: 1.5 !important; }
+#hs-map .c.sel { filter: brightness(1.04); }
+.chips button.on { border-color: #0f766e; background: #e6f3f1; font-weight: 500; }
+.chips button:hover { border-color: #0f766e; }
