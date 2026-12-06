@@ -442,3 +442,5 @@ h2.section::after, a[id] > h2.category::before { display: none !important; conte
 .next-groups > div:nth-child(3) { border-top-color: var(--t3) !important; }
 .cards-all > * small { color: var(--t2) !important; }
 .hero-meta { border-color: var(--t-tint2); }
+.cards-all > *:nth-child(n) small, .cards-all > *:nth-child(n) a small { color: var(--t2) !important; }
+.experience tr:nth-child(n) .org { color: var(--t2) !important; }
