@@ -150,3 +150,8 @@ h2.section a { color: var(--global-text-color); }
   .experience td.date { display: block; width: auto; padding-bottom: 0; border: none; }
   .experience td { display: block; }
 }
+.tedx-clips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.9rem; margin: -0.25rem 0 1.25rem; }
+.tedx-clips span { color: var(--global-text-color-light); margin-right: 2px; }
+.tedx-clips a { border: 1px solid var(--global-divider-color); border-radius: 999px; padding: 3px 11px; color: var(--global-text-color); font-weight: 400; }
+.tedx-clips a:hover { border-color: var(--global-theme-color); color: var(--global-theme-color); text-decoration: none; }
+.tedx-clips em { font-style: normal; color: var(--global-text-color-light); font-size: 0.8rem; margin-left: 3px; }
