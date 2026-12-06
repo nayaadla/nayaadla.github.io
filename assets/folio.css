@@ -444,3 +444,20 @@ h2.section::after, a[id] > h2.category::before { display: none !important; conte
 .hero-meta { border-color: var(--t-tint2); }
 .cards-all > *:nth-child(n) small, .cards-all > *:nth-child(n) a small { color: var(--t2) !important; }
 .experience tr:nth-child(n) .org { color: var(--t2) !important; }
+/* ---- theme: teal + gold + navy (v37) ---- */
+:root { --teal: #0f766e; --gold: #b07d2b; --sand: #f7efe1; --navy: #1d3557; --slate: #3b6488; }
+.post-header .post-title, h2.section, .chapters h3, h2.category, .card-title, .tedx-title { color: var(--navy); }
+.tedx-title { color: #fff; }
+.experience tr:nth-child(n) .org { color: var(--slate) !important; }
+.experience td.date, table.experience td.date { color: var(--gold) !important; }
+.chapters section:nth-of-type(-n+2) .country path { fill: var(--sand) !important; stroke: var(--gold) !important; }
+.chapters section:last-child { background: var(--sand); }
+.chapters section:last-child .kicker { background: #fff !important; color: var(--gold) !important; }
+.chapters .closing { border-left-color: var(--gold); color: var(--navy); }
+.next-groups > div:nth-child(1) { border-top-color: var(--teal) !important; }
+.next-groups > div:nth-child(2) { border-top-color: var(--gold) !important; }
+.next-groups > div:nth-child(3) { border-top-color: var(--navy) !important; }
+.next-groups .g { color: var(--navy); }
+.experience .role { color: var(--navy); }
+.site-footer { background: var(--navy); }
+.site-footer .foot-links a:hover { color: #f2c879; }

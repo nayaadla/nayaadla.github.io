@@ -358,3 +358,10 @@ h2::after { display: none !important; content: none !important; }
 /* one palette */
 .result { border-left-color: #0f766e !important; background: #e6f3f1 !important; }
 .facts div span { color: #0d9488; }
+/* theme: teal + gold + navy */
+h1, h2, h3 { color: #1d3557; }
+.facts div span { color: #3b6488; }
+.result { border-left-color: #b07d2b !important; background: #f7efe1 !important; }
+.site-footer { background: #1d3557; }
+.site-footer .foot-links a:hover { color: #f2c879; }
+.proj-nav a small { color: #b07d2b; }
