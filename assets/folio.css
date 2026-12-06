@@ -163,3 +163,14 @@ h2.section a { color: var(--global-text-color); }
 .tedx-chapters button em { font-style: normal; color: var(--global-text-color-light); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
 .tedx-chapters button:hover, .tedx-chapters button.on { border-left-color: var(--global-theme-color); background: rgba(0,0,0,.03); color: var(--global-theme-color); }
 @media (max-width: 760px) { .tedx { grid-template-columns: 1fr; } }
+.tedx-main { min-width: 0; }
+.tedx-poster { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; cursor: pointer; color: #fff; text-align: left;
+  background: radial-gradient(circle at 30% 40%, #3a1f3d 0%, #160d18 70%); display: flex; align-items: flex-end; padding: 22px; font: inherit; }
+.tedx-poster::before { content: "TEDx"; position: absolute; top: 18px; left: 22px; font-weight: 700; color: #e62b1e; letter-spacing: .5px; }
+.tedx-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 72px; height: 72px; border-radius: 50%;
+  background: rgba(255,255,255,.92); color: #160d18; font-size: 26px; display: flex; align-items: center; justify-content: center;
+  padding-left: 5px; transition: transform .15s; }
+.tedx-poster:hover .tedx-play { transform: translate(-50%,-50%) scale(1.08); }
+.tedx-title { font-size: 1.25rem; line-height: 1.3; }
+.tedx-title small { display: block; font-size: .85rem; opacity: .75; margin-top: 2px; }
+.tedx-yt { display: inline-block; margin-top: 8px; font-size: .85rem; color: var(--global-text-color-light); }

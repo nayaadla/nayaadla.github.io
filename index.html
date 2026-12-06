@@ -6,7 +6,7 @@
   <title>Naya Adla</title>
   <meta name="description" content="Naya Adla: data science and AI research at Stetson University.">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
-  <link rel="stylesheet" href="assets/folio.css?v=17">
+  <link rel="stylesheet" href="assets/folio.css?v=18">
 </head>
 <body class="fixed-top-nav sticky-bottom-footer">
 <header>
@@ -50,7 +50,7 @@
         were getting stuck. As a Bonner Student Coordinator, I mentored 65 scholars and kept the program running when
         our staff left mid-semester. I worked with Stetson's chapel and dining hall to bring the first halal meal options
         to campus, and I served in leadership roles with the Muslim Student Association and MENAA. I shared my story in
-        a TEDx talk, <a href="https://www.youtube.com/watch?v=i0yrKNqcpv8"><i>From Survival to Empowerment</i></a>.</p>
+        a TEDx talk, <a href="#tedx"><i>From Survival to Empowerment</i></a> (watch it below).</p>
 
       <p>My research follows the same idea of using data to notice what people need. I've studied hate speech in
         Arabic tweets, automated fish call detection in a Florida lagoon, and police staffing for my college town.
@@ -61,11 +61,17 @@
         to learn.</p>
     </article>
 
-    <h2 class="section">my TEDx talk</h2>
+    <h2 class="section" id="tedx">my TEDx talk</h2>
     <p class="tedx-sub"><i>From Survival to Empowerment</i>, TEDxStetsonU. Pick a moment to jump to it.</p>
     <div class="tedx">
-      <div class="tedx-frame">
-        <iframe id="tedx-player" src="https://www.youtube-nocookie.com/embed/i0yrKNqcpv8?rel=0" title="Naya Adla, From Survival to Empowerment, TEDxStetsonU" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      <div class="tedx-main">
+        <div class="tedx-frame" id="tedx-frame">
+          <button type="button" class="tedx-poster" data-t="0" aria-label="Play the TEDx talk">
+            <span class="tedx-play">▶</span>
+            <span class="tedx-title">From Survival to Empowerment<small>Naya Adla · TEDxStetsonU</small></span>
+          </button>
+        </div>
+        <a class="tedx-yt" id="tedx-yt" href="https://www.youtube.com/watch?v=i0yrKNqcpv8" target="_blank" rel="noopener">Video not playing? Watch on YouTube ↗</a>
       </div>
       <div class="tedx-chapters">
         <button type="button" data-t="40"><b>Conflict in Aleppo</b><em>0:40</em></button>
@@ -75,14 +81,22 @@
         <button type="button" data-t="765"><b>From survival to empowerment</b><em>12:45</em></button>
       </div>
     </div>
+    <style>#tedx{scroll-margin-top:80px}</style>
     <script>
-      document.querySelectorAll('.tedx-chapters button').forEach(function (b) {
-        b.addEventListener('click', function () {
-          document.querySelectorAll('.tedx-chapters button').forEach(function (x) { x.classList.remove('on'); });
-          b.classList.add('on');
-          document.getElementById('tedx-player').src = 'https://www.youtube-nocookie.com/embed/i0yrKNqcpv8?rel=0&autoplay=1&start=' + b.dataset.t;
+      (function () {
+        var frame = document.getElementById('tedx-frame'), yt = document.getElementById('tedx-yt');
+        function play(t, btn) {
+          frame.innerHTML = '<iframe src="https://www.youtube.com/embed/i0yrKNqcpv8?rel=0&autoplay=1&playsinline=1&start=' + t +
+            '" title="Naya Adla, From Survival to Empowerment, TEDxStetsonU" referrerpolicy="strict-origin-when-cross-origin"' +
+            ' allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+          yt.href = 'https://www.youtube.com/watch?v=i0yrKNqcpv8&t=' + t + 's';
+          document.querySelectorAll('.tedx-chapters button').forEach(function (x) { x.classList.toggle('on', x === btn); });
+        }
+        document.querySelector('.tedx-poster').addEventListener('click', function () { play(0, null); });
+        document.querySelectorAll('.tedx-chapters button').forEach(function (b) {
+          b.addEventListener('click', function () { play(b.dataset.t, b); });
         });
-      });
+      })();
     </script>
 
     <h2 class="section">experience</h2>
@@ -139,7 +153,6 @@
       <a href="assets/Naya_Adla_CV.pdf" download="Naya_Adla_CV.pdf">download cv</a>
       <a href="mailto:nadla@stetson.edu">email</a>
       <a href="https://www.linkedin.com/in/naya-adleh/">linkedin</a>
-      <a href="https://www.youtube.com/watch?v=i0yrKNqcpv8" target="_blank" rel="noopener">watch my TEDx talk</a>
     </div>
   </div>
 </div>
