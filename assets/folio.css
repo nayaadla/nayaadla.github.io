@@ -224,3 +224,23 @@ h2.section a { color: var(--global-text-color); }
 .next-groups span { display: block; font-size: 0.83rem; color: var(--global-text-color-light); line-height: 1.45; }
 .story .closing { font-size: 1.08rem; font-style: italic; border-left: 3px solid var(--global-theme-color); padding-left: 14px; margin: 0.4rem 0 0.9rem; }
 @media (max-width: 760px) { .next-groups { grid-template-columns: 1fr; } }
+/* chapters (v21) */
+.chapters { margin: 0 0 2.5rem; }
+.chapters section { padding: 0 0 2rem; margin: 0 0 2rem; border-bottom: 1px solid var(--global-divider-color); }
+.chapters section:last-child { border-bottom: 0; margin-bottom: 0; }
+.chapters .kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 0.75rem; font-weight: 500;
+  color: var(--global-theme-color); margin: 0 0 0.3rem; }
+.chapters h3 { font-size: 1.35rem; font-weight: 400; margin: 0 0 0.6rem; }
+.chapters p { margin-bottom: 0.8rem; }
+.chapters .pics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 0.9rem; }
+.chapters .pics figure { margin: 0; }
+.chapters .pics img { width: 100%; border-radius: 6px; display: block; }
+.chapters .pics figcaption { font-size: 0.8rem; color: var(--global-text-color-light); margin-top: 6px; }
+.chapters .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 0.9rem; }
+.chapters .cards a { display: block; color: var(--global-text-color); border-radius: 8px; overflow: hidden;
+  border: 1px solid var(--global-divider-color); transition: transform .15s, box-shadow .15s; }
+.chapters .cards a:hover { text-decoration: none; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+.chapters .cards img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+.chapters .cards b { display: block; font-weight: 500; font-size: 0.92rem; padding: 10px 12px; }
+.chapters .closing { font-size: 1.08rem; font-style: italic; border-left: 3px solid var(--global-theme-color); padding-left: 14px; margin-top: 1rem; }
+@media (max-width: 760px) { .chapters .pics, .chapters .cards { grid-template-columns: 1fr; } }
