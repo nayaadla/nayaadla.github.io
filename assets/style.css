@@ -350,3 +350,8 @@ h2::after { content: ""; display: block; width: 32px; height: 3px; background: #
 .site-footer .foot-links a:hover { color: #5eead4; }
 .site-footer .foot-copy { color: #8fb3af; }
 .facts { padding: 14px 18px; border: 1px solid #d5ebe7; background: #fff; }
+/* palette pass */
+:root { --muted: #5f7d79; }
+h2::after { display: none !important; content: none !important; }
+.result { border-left-color: #6b4fc8 !important; background: #f1edfb !important; }
+.facts div span { color: #2f6fae; }

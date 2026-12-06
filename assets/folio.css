@@ -402,3 +402,30 @@ a[id] > h2.category::before { background: var(--coral); }
 .site-footer .foot-links a:hover { color: #5eead4; }
 .site-footer .foot-copy { color: #8fb3af; }
 .chapters section:nth-child(even) { background: transparent; }
+/* ---- palette pass (v34) ---- */
+:root { --global-text-color-light: #5f7d79; --p-coral: #d9653b; --p-amber: #b7791f; --p-blue: #2f6fae; --p-teal: #0f766e; --p-plum: #6b4fc8; }
+h2.section::after, a[id] > h2.category::before { display: none !important; content: none !important; }
+.experience .org, span.org { color: var(--p-blue) !important; }
+.experience tr:nth-child(5n+1) .org { color: var(--p-teal) !important; }
+.experience tr:nth-child(5n+2) .org { color: var(--p-plum) !important; }
+.experience tr:nth-child(5n+3) .org { color: var(--p-coral) !important; }
+.experience tr:nth-child(5n+4) .org { color: var(--p-blue) !important; }
+.experience tr:nth-child(5n+5) .org { color: var(--p-amber) !important; }
+.chapters section:nth-of-type(1) .kicker { background: #fbe7de; color: var(--p-coral); }
+.chapters section:nth-of-type(2) .kicker { background: #f8edd8; color: var(--p-amber); }
+.chapters section:nth-of-type(3) .kicker { background: #e1ecf7; color: var(--p-blue); }
+.chapters section:nth-of-type(4) .kicker { background: var(--mint); color: var(--p-teal); }
+.chapters section:nth-of-type(5) .kicker { background: #fff; color: var(--p-plum); }
+.chapters .closing { border-left-color: var(--p-plum); }
+.chapters section:nth-of-type(1) .country path { fill: #fbe7de; stroke: var(--p-coral); }
+.chapters section:nth-of-type(2) .country path { fill: #f8edd8; stroke: var(--p-amber); }
+.next-groups > div:nth-child(1) { border-top-color: var(--p-teal); }
+.next-groups > div:nth-child(2) { border-top-color: var(--p-blue); }
+.next-groups > div:nth-child(3) { border-top-color: var(--p-plum); }
+.cards-all > *:nth-child(1) small { color: var(--p-coral) !important; }
+.cards-all > *:nth-child(2) small { color: var(--p-teal) !important; }
+.cards-all > *:nth-child(3) small { color: var(--p-blue) !important; }
+.cards-all > *:nth-child(4) small { color: var(--p-plum) !important; }
+.cards-all > *:nth-child(5) small { color: var(--p-amber) !important; }
+.cards-all > *:nth-child(6) small { color: var(--p-coral) !important; }
+.chapters .cards a small, .card-listen small { opacity: 1; }
