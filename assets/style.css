@@ -387,3 +387,4 @@ h1, h2, h3 { color: #1d3557; }
 .facts div span { display: inline !important; text-transform: none !important; letter-spacing: 0 !important; font-size: inherit !important;
   color: var(--text) !important; font-weight: 600; }
 .facts div span::after { content: ": "; }
+.mark { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 7px; background: #0f766e; color: #fff; font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 13px; letter-spacing: .02em; margin-right: 9px; vertical-align: middle; position: relative; top: -1px; }
