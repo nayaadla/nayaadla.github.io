@@ -6,7 +6,7 @@
   <title>Naya Adla</title>
   <meta name="description" content="Naya Adla: data science and AI research at Stetson University.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&display=swap">
-  <link rel="stylesheet" href="assets/folio.css?v=25">
+  <link rel="stylesheet" href="assets/folio.css?v=27">
 </head>
 <body class="fixed-top-nav sticky-bottom-footer">
 <header>
@@ -132,25 +132,19 @@
         <h3>Asking questions with data</h3>
         <p>I started with my own language and region, then followed my questions into a Florida lagoon and my college
           town's police department.</p>
-        <div class="listen" id="listen">
-          <p class="listen-cap">Listen to the lagoon. For my senior thesis, I taught a computer to hear toadfish calls in recordings like this one.</p>
-          <div class="listen-row">
-            <button type="button" class="listen-btn" aria-label="Play lagoon recording">▶</button>
-            <div class="listen-plot" role="button" tabindex="0" aria-label="Spectrogram of 30 seconds of lagoon audio. Click to jump to a moment.">
-              <img src="assets/img/spec-eldora.png" alt="Spectrogram of 30 seconds of underwater lagoon audio">
-              <div class="listen-band"><em>toadfish calls live here</em></div>
-              <div class="listen-head"></div>
-            </div>
-          </div>
-          <p class="listen-foot"><span class="listen-time">0:00 / 0:30</span> · This is where my two majors meet: math to detect the
-            calls, digital arts to make them something you can see and hear. It won the Maris Award and I'm presenting it
-            at the Acoustical Society of America this December.<br>
-            <a href="projects/toadfish.html">See the project →</a> <a href="https://github.com/nayaadla/website/tree/main/thesis-analysis">Read the code →</a></p>
-          <audio preload="none" src="assets/audio/eldora-30s.mp3"></audio>
-        </div>
         <div class="cards">
           <a href="projects/hate-speech.html"><img src="assets/img/hs-poster-2.jpg" alt=""><b>Hate speech in Arabic tweets</b></a>
-          <a href="projects/toadfish.html"><img src="assets/img/field-dock.jpg" alt=""><b>Listening for toadfish</b></a>
+          <div class="card-listen" id="listen">
+            <div class="listen-plot" role="button" tabindex="0" aria-label="Play 30 seconds of lagoon audio">
+              <img src="assets/img/spec-eldora.png" alt="Spectrogram of underwater lagoon audio">
+              <div class="listen-band"></div>
+              <div class="listen-head"></div>
+              <span class="listen-btn" aria-hidden="true">▶</span>
+              <span class="listen-hint">press to hear the lagoon</span>
+            </div>
+            <a href="projects/toadfish.html"><b>Listening for toadfish</b></a>
+            <audio preload="none" src="assets/audio/eldora-30s.mp3"></audio>
+          </div>
           <a href="projects/police-staffing.html"><img src="assets/img/police-presentation.jpg" alt=""><b>Police staffing for DeLand</b></a>
         </div>
       </section>
@@ -163,14 +157,18 @@
           why I'm applying to the <a href="https://www.media.mit.edu">MIT Media Lab</a>, where I'd love to continue my
           research with:</p>
         <div class="next-groups">
-          <a href="https://www.ccc.mit.edu/"><b>Center for Constructive Communication</b>
-            <span>Tools that help people listen to each other across differences, the problem my hate speech work
-              kept pointing back to.</span></a>
-          <a href="https://www.media.mit.edu/groups/personal-robots/overview/"><b>Personal Robots</b>
-            <span>Social AI that helps kids learn, the kind of patient support I saw change things for the students I
-              tutored.</span></a>
-          <a href="https://www.media.mit.edu/groups/cyborg-psychology/overview/"><b>Cyborg Psychology</b>
-            <span>AI designed to support people's wellbeing and growth, not just their productivity.</span></a>
+          <div><a class="g" href="https://www.ccc.mit.edu/">Center for Constructive Communication ↗</a>
+            <span>My hate speech project showed me how easily a tool can misread people. At CCC I could build tools
+              that help people actually hear each other.</span>
+            <a class="mine" href="projects/hate-speech.html">My hate speech project →</a></div>
+          <div><a class="g" href="https://www.media.mit.edu/groups/personal-robots/overview/">Personal Robots ↗</a>
+            <span>Tutoring taught me how much patient, personal support changes a kid's learning. I want to build
+              learning companions that give every student that.</span>
+            <a class="mine" href="projects/chisholm.html">My tutoring work →</a></div>
+          <div><a class="g" href="https://www.media.mit.edu/groups/cyborg-psychology/overview/">Cyborg Psychology ↗</a>
+            <span>At Colby I study how people think and work alongside AI. I want to design AI that helps people grow,
+              not just work faster.</span>
+            <a class="mine" href="projects/eye-tracking.html">My eye-tracking research →</a></div>
         </div>
         <p class="closing">I grew up seeing what happens when people stop understanding each other. I want the next
           part of my story to be about building tools that help them do it.</p>
@@ -182,18 +180,15 @@
     <script>
       (function () {
         var w = document.getElementById('listen'); if (!w) return;
-        var a = w.querySelector('audio'), btn = w.querySelector('.listen-btn'), plot = w.querySelector('.listen-plot'),
-            head = w.querySelector('.listen-head'), tl = w.querySelector('.listen-time'), dur = 30, raf;
-        function fmt(t) { t = Math.floor(t); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
-        function draw() { var t = Math.min(a.currentTime || 0, dur); head.style.left = (t / dur * 100) + '%';
-          tl.textContent = fmt(t) + ' / 0:30'; if (!a.paused) raf = requestAnimationFrame(draw); }
-        btn.addEventListener('click', function () { if (a.paused) a.play().catch(function () {}); else a.pause(); });
+        var a = w.querySelector('audio'), plot = w.querySelector('.listen-plot'), btn = w.querySelector('.listen-btn'),
+            head = w.querySelector('.listen-head'), raf;
+        function draw() { head.style.left = (Math.min(a.currentTime || 0, 30) / 30 * 100) + '%'; if (!a.paused) raf = requestAnimationFrame(draw); }
+        function toggle() { if (a.paused) a.play().catch(function () {}); else a.pause(); }
+        plot.addEventListener('click', toggle);
+        plot.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
         a.addEventListener('play', function () { btn.textContent = '❚❚'; w.classList.add('on'); cancelAnimationFrame(raf); draw(); });
-        a.addEventListener('pause', function () { btn.textContent = '▶'; w.classList.remove('on'); cancelAnimationFrame(raf); draw(); });
-        a.addEventListener('ended', function () { btn.textContent = '▶'; w.classList.remove('on'); });
-        function seek(f) { var go = function () { a.currentTime = f * dur; draw(); };
-          if (a.readyState < 1) { a.preload = 'auto'; a.addEventListener('loadedmetadata', go, { once: true }); a.load(); } else go(); }
-        plot.addEventListener('click', function (e) { var r = plot.getBoundingClientRect(); seek((e.clientX - r.left) / r.width); });
+        a.addEventListener('pause', function () { btn.textContent = '▶'; w.classList.remove('on'); cancelAnimationFrame(raf); });
+        a.addEventListener('ended', function () { btn.textContent = '▶'; w.classList.remove('on'); head.style.left = '0'; });
       })();
     </script>
 

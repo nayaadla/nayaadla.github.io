@@ -321,3 +321,33 @@ h2.section { font-size: 1.9rem; font-weight: 400; margin-top: 3rem; }
 @media (max-width: 760px) { .listen-plot img { height: 90px; } }
 .listen-foot { line-height: 1.6; }
 .listen-foot a { display: inline-block; margin: 6px 18px 0 0; font-weight: 500; }
+/* toadfish card = playable spectrogram (v26) */
+.card-listen { border: 1px solid var(--global-divider-color); border-radius: 8px; overflow: hidden; transition: transform .15s, box-shadow .15s; }
+.card-listen:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+.card-listen > a { display: block; color: var(--global-text-color); }
+.card-listen > a:hover { text-decoration: none; color: var(--global-theme-color); }
+.card-listen b { display: block; font-weight: 500; font-size: 0.92rem; padding: 10px 12px; }
+.card-listen .listen-plot { position: relative; aspect-ratio: 4/3; cursor: pointer; overflow: hidden; line-height: 0; border-radius: 0; }
+.card-listen .listen-plot img { width: 100%; height: 100%; object-fit: fill; display: block; filter: saturate(.9); }
+.card-listen .listen-band { position: absolute; left: 0; right: 0; top: 68.75%; height: 18.75%;
+  border-top: 1.5px dashed #2dd4bf; border-bottom: 1.5px dashed #2dd4bf; background: rgba(45,212,191,.12); }
+.card-listen .listen-head { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: #fff; box-shadow: 0 0 8px #fff; opacity: 0; }
+.card-listen.on .listen-head { opacity: 1; }
+.card-listen .listen-btn { position: absolute; left: 50%; top: 40%; transform: translate(-50%,-50%); width: 54px; height: 54px;
+  border-radius: 50%; background: rgba(255,255,255,.92); color: #0b1f1e; display: flex; align-items: center; justify-content: center;
+  font-size: 18px; padding-left: 3px; line-height: 1; transition: transform .15s, opacity .2s; }
+.card-listen.on .listen-btn { opacity: .0; padding-left: 0; font-size: 14px; }
+.card-listen.on .listen-plot:hover .listen-btn { opacity: .9; }
+.card-listen .listen-plot:hover .listen-btn { transform: translate(-50%,-50%) scale(1.08); }
+.card-listen .listen-hint { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 11.5px; line-height: 1;
+  color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.8); letter-spacing: .03em; }
+.card-listen.on .listen-hint { opacity: 0; }
+/* MIT cards: div version */
+.next-groups > div { padding: 14px 14px 12px; border-radius: 8px; border: 1px solid var(--global-divider-color);
+  border-top: 3px solid var(--global-theme-color); display: flex; flex-direction: column; }
+.next-groups .g { font-weight: 600; font-size: 0.95rem; color: var(--global-text-color); margin-bottom: 6px; }
+.next-groups .g:hover { color: var(--global-theme-color); text-decoration: none; }
+.next-groups > div span { font-size: 0.85rem; color: var(--global-text-color-light); line-height: 1.5; flex: 1; }
+.next-groups .mine { font-size: 0.85rem; font-weight: 500; margin-top: 10px; }
+.next-groups > div a { padding: 0; border: 0; border-radius: 0; display: block; box-shadow: none !important; transform: none !important; }
+.next-groups > div a.mine { color: var(--global-theme-color); }
